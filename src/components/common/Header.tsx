@@ -7,13 +7,12 @@ import {
   Search,
   User,
   Mail,
-  Briefcase,
-  Users,
-  MessageSquareHeart,
   LayoutDashboard,
   ShieldCheck,
+  LogIn,
+  UserCheck
 } from "lucide-react";
-
+import { useAuth, useUser } from '@/firebase';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -21,6 +20,8 @@ import { ThemeToggle } from "./ThemeToggle";
 
 
 export default function Header() {
+  const { user } = useUser();
+
   const navLinks = [
     { href: "/", label: "Inicio" },
     { href: "/#about-us", label: "Nosotros" },
@@ -29,8 +30,11 @@ export default function Header() {
     { href: "/#testimonials", label: "Testimonios" },
     { href: "/portfolio", label: "Proyectos" },
     { href: "/dashboard", label: "Dashboard" },
-    { href: "/admin", label: "Admin" },
   ];
+
+  if (user) {
+    navLinks.push({ href: "/admin", label: "Admin" });
+  }
 
   return (
     <header className="sticky top-0 flex h-20 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
@@ -77,6 +81,11 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+             {user ? (
+              <Link href="/profile" className="text-muted-foreground hover:text-foreground">Profile</Link>
+            ) : (
+              <Link href="/login" className="text-muted-foreground hover:text-foreground">Login</Link>
+            )}
           </nav>
         </SheetContent>
       </Sheet>
@@ -97,22 +106,18 @@ export default function Header() {
                 <span className="sr-only">Contacto</span>
             </a>
         </Button>
+        {user && (
+           <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
+              <Link href="/admin">
+                <ShieldCheck className="h-5 w-5" />
+                <span className="sr-only">Admin</span>
+              </Link>
+            </Button>
+        )}
         <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
-          <Link href="/dashboard">
-            <LayoutDashboard className="h-5 w-5" />
-            <span className="sr-only">Dashboard</span>
-          </Link>
-        </Button>
-        <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
-          <Link href="/admin">
-            <ShieldCheck className="h-5 w-5" />
-            <span className="sr-only">Admin</span>
-          </Link>
-        </Button>
-        <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
-          <Link href="/login">
-            <User className="h-5 w-5" />
-            <span className="sr-only">User Profile</span>
+          <Link href={user ? "/profile" : "/login"}>
+            {user ? <UserCheck className="h-5 w-5" /> : <LogIn className="h-5 w-5" />}
+            <span className="sr-only">{user ? "Profile" : "Login"}</span>
           </Link>
         </Button>
         <ThemeToggle />
