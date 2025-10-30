@@ -11,16 +11,19 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { type PortfolioItem } from '@/lib/types';
+import { useState } from 'react';
 
 
 export default function Home() {
-
+  const [showAllServices, setShowAllServices] = useState(false);
   const firestore = useFirestore();
   const portfolioQuery = useMemoFirebase(
     () => (firestore ? collection(firestore, 'portfolio') : null),
     [firestore]
   );
   const { data: portfolio, isLoading } = useCollection<PortfolioItem>(portfolioQuery);
+
+  const visibleProducts = showAllServices ? products : products.slice(0, 6);
 
   return (
     <div className="flex flex-col min-h-[100dvh]">
@@ -114,10 +117,17 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8 mt-12">
-            {products.map((product) => (
+            {visibleProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+          {!showAllServices && products.length > 6 && (
+            <div className="text-center mt-12">
+              <Button onClick={() => setShowAllServices(true)}>
+                Ver Más Servicios
+              </Button>
+            </div>
+          )}
         </div>
       </section>
 
