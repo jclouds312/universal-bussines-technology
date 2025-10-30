@@ -2,9 +2,11 @@
 import {
   collection,
   addDoc,
-  getDocs,
   deleteDoc,
   doc,
+  onSnapshot,
+  query,
+  orderBy,
   type Firestore,
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -13,19 +15,41 @@ import { type PortfolioItem } from '@/lib/types';
 
 const PORTFOLIO_COLLECTION = 'portfolio';
 
-export async function getPortfolioItems(
-  db: Firestore
-): Promise<PortfolioItem[]> {
+// Real-time listener for portfolio items
+export function getPortfolioItems(
+  db: Firestore,
+  callback: (items: PortfolioItem[]) => void
+) {
   const portfolioCollection = collection(db, PORTFOLIO_COLLECTION);
-  const snapshot = await getDocs(portfolioCollection);
-  return snapshot.docs.map(
-    (doc) => ({ id: doc.id, ...doc.data() } as PortfolioItem)
+  const q = query(portfolioCollection, orderBy('title', 'asc'));
+
+  const unsubscribe = onSnapshot(
+    q,
+    (querySnapshot) => {
+      const items = querySnapshot.docs.map(
+        (doc) => ({ id: doc.id, ...doc.data() } as PortfolioItem)
+      );
+      callback(items);
+    },
+    (error) => {
+      console.error('Error fetching portfolio items:', error);
+      const contextualError = new FirestorePermissionError({
+        path: portfolioCollection.path,
+        operation: 'list',
+      });
+      errorEmitter.emit('permission-error', contextualError);
+    }
   );
+
+  return unsubscribe; // Return the unsubscribe function for cleanup
 }
 
-export function addPortfolioItem(db: Firestore, item: Omit<PortfolioItem, 'id'>) {
+// Add a new portfolio item
+export async function addPortfolioItem(db: Firestore, item: Omit<PortfolioItem, 'id'>) {
   const portfolioCollection = collection(db, PORTFOLIO_COLLECTION);
-  addDoc(portfolioCollection, item).catch((error) => {
+  try {
+    await addDoc(portfolioCollection, item);
+  } catch (error) {
     errorEmitter.emit(
       'permission-error',
       new FirestorePermissionError({
@@ -34,12 +58,17 @@ export function addPortfolioItem(db: Firestore, item: Omit<PortfolioItem, 'id'>)
         requestResourceData: item,
       })
     );
-  });
+    // Optionally re-throw or handle the error in the UI
+    throw error;
+  }
 }
 
-export function deletePortfolioItem(db: Firestore, id: string) {
+// Delete a portfolio item
+export async function deletePortfolioItem(db: Firestore, id: string) {
   const docRef = doc(db, PORTFOLIO_COLLECTION, id);
-  deleteDoc(docRef).catch((error) => {
+  try {
+    await deleteDoc(docRef);
+  } catch (error) {
     errorEmitter.emit(
       'permission-error',
       new FirestorePermissionError({
@@ -47,5 +76,7 @@ export function deletePortfolioItem(db: Firestore, id: string) {
         operation: 'delete',
       })
     );
-  });
+    // Optionally re-throw or handle the error in the UI
+    throw error;
+  }
 }

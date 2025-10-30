@@ -4,7 +4,7 @@ import {
   deletePortfolioItem,
   getPortfolioItems,
 } from '@/lib/portfolio';
-import { useAuth, useFirestore, useUser } from '@/firebase';
+import { useFirestore, useUser } from '@/firebase';
 import { useEffect, useState } from 'react';
 import { type PortfolioItem } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -28,21 +28,27 @@ import {
 } from '@/components/ui/table';
 import { Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 export default function AdminPage() {
   const { user, isUserLoading } = useUser();
   const db = useFirestore();
-  const auth = useAuth();
   const router = useRouter();
 
   const [portfolioItems, setPortfolioItems] = useState<PortfolioItem[]>([]);
-  const [newItem, setNewItem] = useState({
+  const [newItem, setNewItem] = useState<Omit<PortfolioItem, 'id'>>({
     title: '',
     description: '',
     url: '',
     imageUrl: '',
     imageHint: '',
-    category: 'Web Comercial' as PortfolioItem['category'],
+    category: 'Web Comercial',
   });
 
   useEffect(() => {
@@ -50,15 +56,14 @@ export default function AdminPage() {
       router.push('/login');
     }
     if (db) {
-      getPortfolioItems(db).then(setPortfolioItems);
+      const unsubscribe = getPortfolioItems(db, setPortfolioItems);
+      return () => unsubscribe();
     }
   }, [user, isUserLoading, router, db]);
 
   const handleAddItem = async () => {
-    if (db) {
+    if (db && user) {
       await addPortfolioItem(db, newItem);
-      const items = await getPortfolioItems(db);
-      setPortfolioItems(items);
       setNewItem({
         title: '',
         description: '',
@@ -73,8 +78,6 @@ export default function AdminPage() {
   const handleDeleteItem = async (id: string) => {
     if (db) {
       await deletePortfolioItem(db, id);
-      const items = await getPortfolioItems(db);
-      setPortfolioItems(items);
     }
   };
 
@@ -87,7 +90,7 @@ export default function AdminPage() {
       <h1 className="text-3xl font-bold mb-8 font-headline">Admin Panel</h1>
       <div className="grid gap-12">
         <div>
-          <Card>
+          <Card className="glassmorphism neon-border-card">
             <CardHeader>
               <CardTitle>Add New Portfolio Item</CardTitle>
             </CardHeader>
@@ -100,6 +103,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setNewItem({ ...newItem, title: e.target.value })
                   }
+                  placeholder="Project Title"
                 />
               </div>
               <div className="space-y-2">
@@ -110,16 +114,18 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setNewItem({ ...newItem, description: e.target.value })
                   }
+                  placeholder="A short description of the project."
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="url">URL</Label>
+                <Label htmlFor="url">Project URL</Label>
                 <Input
                   id="url"
                   value={newItem.url}
                   onChange={(e) =>
                     setNewItem({ ...newItem, url: e.target.value })
                   }
+                  placeholder="https://example.com"
                 />
               </div>
               <div className="space-y-2">
@@ -130,6 +136,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setNewItem({ ...newItem, imageUrl: e.target.value })
                   }
+                  placeholder="https://images.unsplash.com/..."
                 />
               </div>
               <div className="space-y-2">
@@ -140,26 +147,27 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setNewItem({ ...newItem, imageHint: e.target.value })
                   }
+                  placeholder="e.g., 'e-commerce' or 'mobile app'"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="category">Category</Label>
-                <select
-                  id="category"
+                <Select
                   value={newItem.category}
-                  onChange={(e) =>
-                    setNewItem({
-                      ...newItem,
-                      category: e.target.value as PortfolioItem['category'],
-                    })
+                  onValueChange={(value: PortfolioItem['category']) =>
+                    setNewItem({ ...newItem, category: value })
                   }
-                  className="w-full p-2 border rounded-md"
                 >
-                  <option>Tienda Online</option>
-                  <option>Web Comercial</option>
-                  <option>App Móvil</option>
-                  <option>Dashboard</option>
-                </select>
+                  <SelectTrigger id="category">
+                    <SelectValue placeholder="Select a category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Tienda Online">Tienda Online</SelectItem>
+                    <SelectItem value="Web Comercial">Web Comercial</SelectItem>
+                    <SelectItem value="App Móvil">App Móvil</SelectItem>
+                    <SelectItem value="Dashboard">Dashboard</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </CardContent>
             <CardFooter>
@@ -168,7 +176,7 @@ export default function AdminPage() {
           </Card>
         </div>
         <div>
-          <Card>
+          <Card className="glassmorphism neon-border-card">
             <CardHeader>
               <CardTitle>Manage Portfolio</CardTitle>
               <CardDescription>
@@ -180,15 +188,15 @@ export default function AdminPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Title</TableHead>
-                    <TableHead>Description</TableHead>
+                    <TableHead>Category</TableHead>
                     <TableHead>Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {portfolioItems.map((item) => (
                     <TableRow key={item.id}>
-                      <TableCell>{item.title}</TableCell>
-                      <TableCell>{item.description}</TableCell>
+                      <TableCell className="font-medium">{item.title}</TableCell>
+                      <TableCell>{item.category}</TableCell>
                       <TableCell>
                         <Button
                           variant="destructive"
@@ -196,6 +204,7 @@ export default function AdminPage() {
                           onClick={() => handleDeleteItem(item.id)}
                         >
                           <Trash2 className="h-4 w-4" />
+                          <span className="sr-only">Delete</span>
                         </Button>
                       </TableCell>
                     </TableRow>
