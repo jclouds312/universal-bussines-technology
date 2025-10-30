@@ -11,7 +11,13 @@ import {
   ShieldCheck,
   LogIn,
   UserCheck,
-  AppWindow
+  AppWindow,
+  Home,
+  Users,
+  Briefcase,
+  LayoutGrid,
+  FolderKanban,
+  MessageSquareQuote
 } from "lucide-react";
 import { useAuth, useUser } from '@/firebase';
 import { Button } from "@/components/ui/button";
@@ -24,19 +30,20 @@ export default function Header() {
   const { user } = useUser();
 
   const navLinks = [
-    { href: "/", label: "Inicio" },
-    { href: "/#about-us", label: "Nosotros" },
-    { href: "/#categories", label: "Categorías" },
-    { href: "/#featured-products", label: "Servicios" },
-    { href: "/#portfolio", label: "Portafolio" },
-    { href: "/#testimonials", label: "Testimonios" },
-    { href: "/portfolio", label: "Proyectos" },
-    { href: "/dashboard", label: "Dashboard" },
+    { href: "/", label: "Inicio", icon: Home, color: "text-sky-500" },
+    { href: "/#about-us", label: "Nosotros", icon: Users, color: "text-orange-500" },
+    { href: "/#categories", label: "Categorías", icon: LayoutGrid, color: "text-lime-500" },
+    { href: "/#featured-products", label: "Servicios", icon: Briefcase, color: "text-rose-500" },
+    { href: "/#portfolio", label: "Portafolio", icon: FolderKanban, color: "text-fuchsia-500" },
+    { href: "/#testimonials", label: "Testimonios", icon: MessageSquareQuote, color: "text-amber-500" },
+    { href: "/portfolio", label: "Proyectos", icon: AppWindow, color: "text-teal-500" },
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, color: "text-indigo-500" },
   ];
 
-  if (user) {
-    navLinks.push({ href: "/admin", label: "Admin" });
-  }
+  const adminLink = { href: "/admin", label: "Admin", icon: ShieldCheck, color: "text-red-500" };
+  const profileLink = { href: "/profile", label: "Profile", icon: UserCheck, color: "text-green-500" };
+  const loginLink = { href: "/login", label: "Login", icon: LogIn, color: "text-gray-500" };
+
 
   return (
     <header className="sticky top-0 flex h-20 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
@@ -50,13 +57,18 @@ export default function Header() {
         </Link>
         {navLinks.map((link) => (
           <Link
-            key={link.href}
+            key={link.label}
             href={link.href}
             className="text-foreground/80 transition-colors hover:text-foreground font-medium text-base"
           >
             {link.label}
           </Link>
         ))}
+         {user && (
+          <Link href={adminLink.href} className="text-foreground/80 transition-colors hover:text-foreground font-medium text-base">
+            {adminLink.label}
+          </Link>
+        )}
       </nav>
       <Sheet>
         <SheetTrigger asChild>
@@ -66,27 +78,41 @@ export default function Header() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left">
-          <nav className="grid gap-6 text-lg font-medium">
+          <nav className="grid gap-4 text-lg font-medium p-4">
             <Link
               href="/"
-              className="flex items-center gap-2 text-lg font-semibold"
+              className="flex items-center gap-2 text-lg font-semibold mb-4"
             >
-              <Package2 className="h-6 w-6 text-primary" />
-              <span className="sr-only">Universal Business Technology</span>
+              <Package2 className="h-8 w-8 text-primary" />
+              <span className="font-bold text-lg uppercase bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500 bg-clip-text text-transparent">Universal Business Technology</span>
             </Link>
             {navLinks.map((link) => (
               <Link
-                key={link.href}
+                key={link.label}
                 href={link.href}
-                className="text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-4 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:bg-muted hover:text-foreground"
               >
-                {link.label}
+                <link.icon className={`h-6 w-6 ${link.color}`} />
+                <span className="text-lg font-medium">{link.label}</span>
               </Link>
             ))}
+             {user && (
+              <Link href={adminLink.href} className="flex items-center gap-4 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:bg-muted hover:text-foreground">
+                <adminLink.icon className={`h-6 w-6 ${adminLink.color}`} />
+                 <span className="text-lg font-medium">{adminLink.label}</span>
+              </Link>
+            )}
+             <hr className="my-4" />
              {user ? (
-              <Link href="/profile" className="text-muted-foreground hover:text-foreground">Profile</Link>
+              <Link href={profileLink.href} className="flex items-center gap-4 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:bg-muted hover:text-foreground">
+                <profileLink.icon className={`h-6 w-6 ${profileLink.color}`} />
+                <span className="text-lg font-medium">{profileLink.label}</span>
+              </Link>
             ) : (
-              <Link href="/login" className="text-muted-foreground hover:text-foreground">Login</Link>
+              <Link href={loginLink.href} className="flex items-center gap-4 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:bg-muted hover:text-foreground">
+                <loginLink.icon className={`h-6 w-6 ${loginLink.color}`} />
+                 <span className="text-lg font-medium">{loginLink.label}</span>
+              </Link>
             )}
           </nav>
         </SheetContent>
