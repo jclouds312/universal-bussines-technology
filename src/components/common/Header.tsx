@@ -40,7 +40,7 @@ export default function Header() {
           className="flex items-center gap-2 text-lg font-semibold md:text-base"
         >
           <Package2 className="h-6 w-6 text-primary" />
-          <span className="font-bold text-xl">Universal Biz Tech</span>
+          <span className="font-bold text-xl uppercase bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500 bg-clip-text text-transparent">Universal Business Technology</span>
         </Link>
         {navLinks.map((link) => (
           <Link
