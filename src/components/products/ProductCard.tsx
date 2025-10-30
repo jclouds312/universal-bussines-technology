@@ -48,7 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button asChild size="sm" className="w-full">
-           <Link href="/cart">
+           <Link href="/checkout">
                 <ShoppingCart className="mr-2 h-4 w-4" />
                 Pedir Servicio
             </Link>
