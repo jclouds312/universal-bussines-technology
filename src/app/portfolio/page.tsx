@@ -33,7 +33,7 @@ export default function PortfolioPage() {
           {isLoading && <p className="text-center mt-8">Loading portfolio...</p>}
           <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
             {portfolio?.map((item) => (
-              <Card key={item.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col glassmorphism neon-border-card">
+              <Card key={item.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col glassmorphism neon-border">
                 <Link href={item.url} target="_blank" rel="noopener noreferrer" className="flex flex-col flex-grow">
                   <CardHeader className="p-0">
                     <Image

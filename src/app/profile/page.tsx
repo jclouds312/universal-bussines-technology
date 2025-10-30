@@ -38,7 +38,7 @@ export default function ProfilePage() {
     <div className="container mx-auto px-4 md:px-6 py-12">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold mb-8 font-headline">My Profile</h1>
-        <Card className="glassmorphism neon-border-card">
+        <Card className="glassmorphism neon-border">
           <CardHeader>
             <CardTitle>Account Information</CardTitle>
             <CardDescription>Manage your account settings.</CardDescription>
@@ -66,7 +66,7 @@ export default function ProfilePage() {
         </Card>
 
         <div className="grid md:grid-cols-2 gap-8 mt-8">
-          <Card className="glassmorphism neon-border-card">
+          <Card className="glassmorphism neon-border">
             <CardHeader>
               <CardTitle>Order History</CardTitle>
               <CardDescription>View your past purchases.</CardDescription>
@@ -80,7 +80,7 @@ export default function ProfilePage() {
               </Button>
             </CardContent>
           </Card>
-          <Card className="glassmorphism neon-border-card">
+          <Card className="glassmorphism neon-border">
             <CardHeader>
               <CardTitle>My Wishlist</CardTitle>
               <CardDescription>Check items you have saved.</CardDescription>

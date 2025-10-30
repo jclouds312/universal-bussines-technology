@@ -19,7 +19,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Card className="w-full overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism neon-border-card">
+    <Card className="w-full overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism neon-border">
       <CardHeader className="p-0 relative">
         <Link href={`/products/${product.id}`}>
           <Image

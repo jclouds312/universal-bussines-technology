@@ -33,7 +33,7 @@ export default function CheckoutPage() {
               pondremos en contacto contigo a la brevedad con una cotización.
             </p>
           </div>
-          <Card className="glassmorphism neon-border-card">
+          <Card className="glassmorphism neon-border">
             <CardHeader>
               <CardTitle>Detalles del Pedido</CardTitle>
               <CardDescription>
@@ -77,7 +77,7 @@ export default function CheckoutPage() {
               iniciar el proyecto.
             </p>
           </div>
-          <Card className="flex flex-col glassmorphism neon-border-card">
+          <Card className="flex flex-col glassmorphism neon-border">
             <CardHeader>
               <CardTitle>Opciones de Pago</CardTitle>
             </CardHeader>

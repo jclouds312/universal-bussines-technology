@@ -90,7 +90,7 @@ export default function AdminPage() {
       <h1 className="text-3xl font-bold mb-8 font-headline">Admin Panel</h1>
       <div className="grid gap-12">
         <div>
-          <Card className="glassmorphism neon-border-card">
+          <Card className="glassmorphism neon-border">
             <CardHeader>
               <CardTitle>Add New Portfolio Item</CardTitle>
             </CardHeader>
@@ -176,7 +176,7 @@ export default function AdminPage() {
           </Card>
         </div>
         <div>
-          <Card className="glassmorphism neon-border-card">
+          <Card className="glassmorphism neon-border">
             <CardHeader>
               <CardTitle>Manage Portfolio</CardTitle>
               <CardDescription>

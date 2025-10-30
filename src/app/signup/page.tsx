@@ -105,7 +105,7 @@ export default function SignupPage() {
 
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-14rem)] py-12">
-      <Card className="mx-auto max-w-sm glassmorphism neon-border-card">
+      <Card className="mx-auto max-w-sm glassmorphism neon-border">
         <CardHeader>
           <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
           <CardDescription>
