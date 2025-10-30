@@ -83,15 +83,21 @@ export default function LoginPage() {
         const authError = error as AuthError;
         let errorMessage = 'An unexpected error occurred.';
         switch (authError.code) {
-          case 'auth/wrong-password':
-          case 'auth/invalid-credential':
-            errorMessage = 'Invalid email or password. Please try again.';
-            break;
           case 'auth/user-not-found':
-            errorMessage = 'No user found with this email.';
+            errorMessage = 'No user account found with this email address.';
+            break;
+          case 'auth/wrong-password':
+            errorMessage = 'Incorrect password. Please try again.';
+            break;
+          case 'auth/invalid-credential':
+             errorMessage = 'Invalid credentials. Please check your email and password.';
+             break;
+          case 'auth/too-many-requests':
+            errorMessage = 'Access to this account has been temporarily disabled due to many failed login attempts. You can immediately restore it by resetting your password or you can try again later.';
             break;
           default:
-            errorMessage = 'An error occurred during login.';
+            errorMessage = 'An error occurred during login. Please try again.';
+            console.error('Login Error:', authError);
             break;
         }
         setAuthError(errorMessage);
