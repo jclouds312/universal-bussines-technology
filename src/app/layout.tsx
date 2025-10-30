@@ -7,6 +7,8 @@ import Footer from '@/components/common/Footer';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { ThemeProvider } from '@/components/common/ThemeProvider';
+
 
 export const metadata: Metadata = {
   title: 'Universal Business Technology',
@@ -40,6 +42,12 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('min-h-screen bg-background font-body antialiased')}>
+      <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+        >
         <FirebaseClientProvider>
           <div className="relative flex min-h-dvh flex-col">
             <Header />
@@ -49,6 +57,7 @@ export default function RootLayout({
           <WhatsAppButton />
           <Toaster />
         </FirebaseClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

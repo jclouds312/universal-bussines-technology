@@ -17,6 +17,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { ThemeToggle } from "./ThemeToggle";
+
 
 export default function Header() {
   const navLinks = [
@@ -113,6 +115,7 @@ export default function Header() {
             <span className="sr-only">User Profile</span>
           </Link>
         </Button>
+        <ThemeToggle />
       </div>
     </header>
   );

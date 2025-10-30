@@ -8,6 +8,7 @@ export interface Product {
   imageHint: string;
   rating: number;
   reviews: number;
+  demoLink: string;
 }
 
 export interface PortfolioItem {

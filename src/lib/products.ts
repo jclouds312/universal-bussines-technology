@@ -22,6 +22,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-1').hint,
     rating: 4.9,
     reviews: 150,
+    demoLink: "#"
   },
   {
     id: '2',
@@ -33,6 +34,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-2').hint,
     rating: 5.0,
     reviews: 95,
+    demoLink: "#"
   },
   {
     id: '3',
@@ -44,6 +46,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-3').hint,
     rating: 4.8,
     reviews: 210,
+    demoLink: "#"
   },
   {
     id: '4',
@@ -55,6 +58,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-4').hint,
     rating: 4.9,
     reviews: 120,
+    demoLink: "#"
   },
   {
     id: '5',
@@ -66,6 +70,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-5').hint,
     rating: 5.0,
     reviews: 75,
+    demoLink: "#"
   },
   {
     id: '6',
@@ -77,6 +82,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-6').hint,
     rating: 4.7,
     reviews: 110,
+    demoLink: "#"
   },
    {
     id: '7',
@@ -88,6 +94,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-7').hint,
     rating: 4.9,
     reviews: 88,
+    demoLink: "#"
   },
   {
     id: '8',
@@ -99,6 +106,7 @@ export const products: Product[] = [
     imageHint: findImage('servicio-8').hint,
     rating: 4.8,
     reviews: 92,
+    demoLink: "#"
   },
   {
     id: '9',
@@ -110,5 +118,6 @@ export const products: Product[] = [
     imageHint: findImage('servicio-9').hint,
     rating: 4.9,
     reviews: 130,
+    demoLink: "#"
   },
 ];
