@@ -44,7 +44,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
           <span>({product.reviews} reseñas)</span>
         </div>
-        <p className="text-base text-muted-foreground mt-2">{product.description}</p>
+        <p className="text-base text-foreground/80 mt-2">{product.description}</p>
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button asChild size="sm" className="w-full">
