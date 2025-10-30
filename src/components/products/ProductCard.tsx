@@ -19,7 +19,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Card className="w-full overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism">
+    <Card className="w-full overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism neon-border-card">
       <CardHeader className="p-0 relative">
         <Link href={`/products/${product.id}`}>
           <Image
@@ -48,7 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button asChild size="sm" className="w-full">
-           <a href="mailto:universalserviciostec@gmail.com?subject=Consulta%20sobre%20el%20servicio:%20'Software%20de%20Diseño%20Gráfico'">
+           <a href={`mailto:universalserviciostec@gmail.com?subject=Consulta%20sobre%20el%20servicio:%20${encodeURIComponent(product.name)}`}>
                 <Mail className="mr-2 h-4 w-4" />
                 Solicitar Cotización
             </a>

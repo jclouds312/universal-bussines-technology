@@ -135,7 +135,7 @@ export default function Home() {
             {isLoading && <p className="text-center mt-8">Loading portfolio...</p>}
             <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
                 {portfolio?.slice(0, 6).map((item) => (
-                    <Card key={item.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism">
+                    <Card key={item.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism neon-border-card">
                         <Link href={item.url} target="_blank" rel="noopener noreferrer">
                             <CardHeader className="p-0">
                                 <Image
@@ -177,7 +177,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-3 mt-12">
-            <Card className="glassmorphism">
+            <Card className="glassmorphism neon-border-card">
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <Avatar>
@@ -194,7 +194,7 @@ export default function Home() {
                 <p className="text-sm">"El sistema web a medida que Universal Business Technology desarrolló para nosotros no solo cumplió, sino que superó todas nuestras expectativas. El equipo demostró ser profesional, ágil y altamente competente en cada fase del proyecto."</p>
               </CardContent>
             </Card>
-            <Card className="glassmorphism">
+            <Card className="glassmorphism neon-border-card">
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <Avatar>
@@ -211,7 +211,7 @@ export default function Home() {
                 <p className="text-sm">"La integración con la API de IA que nos proporcionaron ha sido un antes y un después, revolucionando nuestra forma de trabajar y analizar datos. Son un equipo innovador. ¡Totalmente recomendados!"</p>
               </CardContent>
             </Card>
-            <Card className="glassmorphism">
+            <Card className="glassmorphism neon-border-card">
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <Avatar>
