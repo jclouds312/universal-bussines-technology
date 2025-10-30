@@ -62,10 +62,10 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (user) {
       router.push('/profile');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, router]);
 
   const onSubmit = async (data: FormData) => {
     setAuthError(null);

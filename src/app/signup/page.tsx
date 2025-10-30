@@ -60,17 +60,17 @@ export default function SignupPage() {
   });
 
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (user) {
       router.push('/profile');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, router]);
 
   const onSubmit = async (data: FormData) => {
     setAuthError(null);
     if (auth) {
       try {
         await createUserWithEmailAndPassword(auth, data.email, data.password);
-        // onAuthStateChanged in useUser hook will handle the redirect
+        router.push('/profile');
       } catch (error) {
         const authError = error as AuthError;
         let errorMessage = 'An unexpected error occurred.';
