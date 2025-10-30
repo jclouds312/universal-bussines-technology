@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Package2, Mail, Phone } from "lucide-react";
+import { Package2, Mail, Phone, Facebook, Instagram, Linkedin } from "lucide-react";
+import XIcon from "./x-icon.svg";
 
 export default function Footer() {
   return (
@@ -11,15 +12,25 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Universal Business Technology. Todos los derechos reservados.
           </p>
         </div>
-        <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-4">
-           <a href="mailto:universalserviciostec@gmail.com" className="flex items-center gap-2 hover:text-foreground">
+        <div className="flex flex-col items-center gap-4 text-sm text-muted-foreground sm:flex-row sm:gap-6">
+           <div className="flex items-center gap-2">
              <Mail className="h-4 w-4" />
-             universalserviciostec@gmail.com
-            </a>
-            <a href="https://wa.me/573197368698" target="_blank" className="flex items-center gap-2 hover:text-foreground">
-              <Phone className="h-4 w-4" />
+             <a href="mailto:universalserviciostec@gmail.com" className="hover:text-foreground">
+              universalserviciostec@gmail.com
+             </a>
+           </div>
+           <div className="flex items-center gap-2">
+            <Phone className="h-4 w-4" />
+            <a href="https://wa.me/573197368698" target="_blank" className="hover:text-foreground">
               +57 319 7368698
             </a>
+           </div>
+           <div className="flex items-center gap-4">
+              <a href="#" target="_blank" className="hover:text-foreground"><Facebook className="h-5 w-5" /></a>
+              <a href="#" target="_blank" className="hover:text-foreground"><Instagram className="h-5 w-5" /></a>
+              <a href="#" target="_blank" className="hover:text-foreground"><Linkedin className="h-5 w-5" /></a>
+               <a href="#" target="_blank" className="hover:text-foreground"><XIcon className="h-5 w-5" /></a>
+           </div>
         </div>
       </div>
     </footer>
