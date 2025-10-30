@@ -72,14 +72,14 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
           <FirebaseClientProvider>
             <div className="relative flex min-h-dvh flex-col bg-background/80 backdrop-blur-sm">
               <Header />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 pt-16 pb-24">{children}</main>
               <Footer />
             </div>
             <WhatsAppButton />

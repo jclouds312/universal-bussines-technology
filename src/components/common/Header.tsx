@@ -32,12 +32,8 @@ export default function Header() {
   const navLinks = [
     { href: "/", label: "Inicio", icon: Home, color: "text-sky-500" },
     { href: "/#about-us", label: "Nosotros", icon: Users, color: "text-orange-500" },
-    { href: "/#categories", label: "Categorías", icon: LayoutGrid, color: "text-lime-500" },
     { href: "/#featured-products", label: "Servicios", icon: Briefcase, color: "text-rose-500" },
     { href: "/#portfolio", label: "Portafolio", icon: FolderKanban, color: "text-fuchsia-500" },
-    { href: "/#testimonials", label: "Testimonios", icon: MessageSquareQuote, color: "text-amber-500" },
-    { href: "/portfolio", label: "Proyectos", icon: AppWindow, color: "text-teal-500" },
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, color: "text-indigo-500" },
   ];
 
   const adminLink = { href: "/admin", label: "Admin", icon: ShieldCheck, color: "text-red-500" };

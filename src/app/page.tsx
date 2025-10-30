@@ -64,38 +64,28 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-[100dvh]">
-      <section className="w-full pt-12 md:pt-24 lg:pt-32 border-b">
-        <div className="container px-4 md:px-6 space-y-10 xl:space-y-16">
-          <div className="grid max-w-[1300px] mx-auto gap-4 px-4 sm:px-6 md:px-10 md:grid-cols-2 md:gap-16">
-            <div>
-              <h1 className="lg:leading-tighter text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl xl:text-[3.4rem] 2xl:text-[3.75rem] font-headline">
-                Soluciones Tecnológicas Innovadoras para tu Negocio
-              </h1>
-              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-4">
-                En Universal Business Technology, transformamos tus ideas en realidad. Ofrecemos software de vanguardia, diseño gráfico de alto impacto, y sistemas web personalizados, incluyendo eCommerce y APIs con Inteligencia Artificial, para potenciar el crecimiento y la eficiencia de tu empresa.
-              </p>
-              <div className="space-x-4 mt-6">
-                <Button asChild size="lg" variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                  <Link href="#featured-products">
-                    Explorar Servicios
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-                 <Button asChild size="lg" variant="outline">
-                  <a href="mailto:universalserviciostec@gmail.com?subject=Solicitud%20de%20Reserva%20o%20Consulta">
-                    <Mail className="mr-2 h-5 w-5" />
-                    Reservar Consulta
-                  </a>
-                </Button>
-              </div>
-            </div>
-            <div className="flex justify-center">
-              <img
-                src="https://picsum.photos/seed/hero-tech/600/400"
-                data-ai-hint="business technology"
-                alt="Hero"
-                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover"
-              />
+      <section className="w-full pt-12 md:pt-24 lg:pt-32">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center space-y-6 text-center">
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline uppercase text-white">
+              TRANSFORMANDO IDEAS EN REALIDAD DIGITAL
+            </h1>
+            <p className="mx-auto max-w-[800px] text-gray-200 md:text-xl">
+              Brindamos soluciones de software de vanguardia, diseño gráfico de alto impacto y sistemas web personalizados, incluyendo eCommerce, APIs e Inteligencia Artificial, para potenciar el crecimiento y la eficiencia de su empresa.
+            </p>
+            <div className="space-x-4">
+              <Button asChild size="lg" variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Link href="#featured-products">
+                  Explorar Servicios
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+               <Button asChild size="lg" variant="outline">
+                <a href="mailto:universalserviciostec@gmail.com?subject=Solicitud%20de%20Reserva%20o%20Consulta">
+                  <Mail className="mr-2 h-5 w-5" />
+                  Reservar Consulta
+                </a>
+              </Button>
             </div>
           </div>
         </div>
@@ -107,10 +97,10 @@ export default function Home() {
                 <div className="space-y-4">
                     <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Sobre Nosotros</div>
                     <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">
-                        Apasionados por la Innovación y la Excelencia
+                        Innovación, Excelencia y Pasión por la Tecnología
                     </h2>
                     <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
-                        Somos un equipo de profesionales dedicados a crear soluciones tecnológicas que no solo cumplen, sino que superan las expectativas. Nuestra misión es ser el socio estratégico que impulse el crecimiento sostenible de nuestros clientes a través de la tecnología y el diseño de alta calidad.
+                        Somos un equipo de profesionales dedicados a la creación de soluciones tecnológicas que no solo cumplen, sino que superan las expectativas. Nuestra misión es ser el socio estratégico que impulse el crecimiento sostenible de nuestros clientes a través de la tecnología y el diseño de alta calidad.
                     </p>
                 </div>
                 <div className="flex flex-col items-start space-y-4">
@@ -119,7 +109,7 @@ export default function Home() {
                             <Users className="h-10 w-10 mt-1 text-primary"/>
                             <div className="grid gap-1">
                                 <h3 className="text-lg font-bold">Equipo Experto y Multidisciplinario</h3>
-                                <p className="text-sm text-muted-foreground">Contamos con desarrolladores, diseñadores gráficos, expertos en marketing digital y especialistas en IA, todos unidos para ofrecerte un servicio integral y de primer nivel.</p>
+                                <p className="text-sm text-muted-foreground">Contamos con desarrolladores, diseñadores gráficos, expertos en marketing digital y especialistas en IA, todos unidos para ofrecerle un servicio integral y de primer nivel.</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-4">
@@ -133,7 +123,7 @@ export default function Home() {
                             <Mail className="h-10 w-10 mt-1 text-primary"/>
                             <div className="grid gap-1">
                                 <h3 className="text-lg font-bold">Soporte Continuo y Personalizado</h3>
-                                <p className="text-sm text-muted-foreground">Tu éxito es nuestro éxito. Ofrecemos acompañamiento constante y soporte técnico post-lanzamiento para asegurar que tu solución tecnológica funcione siempre a la perfección.</p>
+                                <p className="text-sm text-muted-foreground">Su éxito es nuestro éxito. Ofrecemos acompañamiento constante y soporte técnico post-lanzamiento para asegurar que su solución tecnológica funcione siempre a la perfección.</p>
                             </div>
                         </div>
                     </div>
@@ -147,9 +137,9 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
               <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Categorías</div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Explora por Categoría</h2>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">EXPLORE POR CATEGORÍA</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Encuentra la solución perfecta para tu negocio navegando a través de nuestras categorías de servicios especializados.
+                Encuentre la solución perfecta para su negocio navegando a través de nuestras categorías de servicios especializados.
               </p>
             </div>
           </div>
@@ -179,9 +169,9 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
               <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Servicios</div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Nuestras Soluciones a Medida</h2>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">NUESTRAS SOLUCIONES A MEDIDA</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Desde la concepción de una idea hasta su implementación y mantenimiento, ofrecemos un abanico de servicios diseñados para impulsar tu presencia digital y optimizar la eficiencia operativa de tu negocio.
+                Desde la concepción de una idea hasta su implementación y mantenimiento, ofrecemos un abanico de servicios diseñados para impulsar su presencia digital y optimizar la eficiencia operativa de su negocio.
               </p>
             </div>
           </div>
