@@ -16,6 +16,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -24,13 +25,21 @@ import {
 import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { useToast } from '@/hooks/use-toast';
-import { AuthError } from 'firebase/auth';
+import {
+  AuthError,
+  setPersistence,
+  signInWithEmailAndPassword,
+  browserLocalPersistence,
+  browserSessionPersistence,
+} from 'firebase/auth';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Eye, EyeOff } from 'lucide-react';
 
 const FormSchema = z.object({
   email: z.string().email('Invalid email address.'),
   password: z.string().min(6, 'Password must be at least 6 characters.'),
+  rememberMe: z.boolean().default(false).optional(),
 });
 
 type FormData = z.infer<typeof FormSchema>;
@@ -41,53 +50,57 @@ export default function LoginPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
   const [authError, setAuthError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<FormData>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       email: '',
       password: '',
+      rememberMe: false,
     },
   });
 
   useEffect(() => {
-    if (auth) {
-      const unsubscribe = auth.onAuthStateChanged(
-        (user) => {
-          if (user) {
-            router.push('/profile');
-          }
-        },
-        (error) => {
-          const authError = error as AuthError;
-          let errorMessage = 'An unexpected error occurred.';
-          switch (authError.code) {
-            case 'auth/wrong-password':
-              errorMessage = 'Invalid password. Please try again.';
-              break;
-            case 'auth/user-not-found':
-              errorMessage = 'No user found with this email.';
-              break;
-            default:
-              errorMessage = authError.message;
-              break;
-          }
-          setAuthError(errorMessage);
-          toast({
-            variant: 'destructive',
-            title: 'Login Failed',
-            description: errorMessage,
-          });
-        }
-      );
-      return () => unsubscribe();
+    if (!isUserLoading && user) {
+      router.push('/profile');
     }
-  }, [auth, router, toast]);
+  }, [user, isUserLoading, router]);
 
-  const onSubmit = (data: FormData) => {
+  const onSubmit = async (data: FormData) => {
     setAuthError(null);
     if (auth) {
-      initiateEmailSignIn(auth, data.email, data.password);
+      try {
+        await setPersistence(
+          auth,
+          data.rememberMe
+            ? browserLocalPersistence
+            : browserSessionPersistence
+        );
+        await signInWithEmailAndPassword(auth, data.email, data.password);
+        router.push('/profile');
+      } catch (error) {
+        const authError = error as AuthError;
+        let errorMessage = 'An unexpected error occurred.';
+        switch (authError.code) {
+          case 'auth/wrong-password':
+          case 'auth/invalid-credential':
+            errorMessage = 'Invalid email or password. Please try again.';
+            break;
+          case 'auth/user-not-found':
+            errorMessage = 'No user found with this email.';
+            break;
+          default:
+            errorMessage = 'An error occurred during login.';
+            break;
+        }
+        setAuthError(errorMessage);
+        toast({
+          variant: 'destructive',
+          title: 'Login Failed',
+          description: errorMessage,
+        });
+      }
     }
   };
 
@@ -143,12 +156,54 @@ export default function LoginPage() {
                       </Link>
                     </div>
                     <FormControl>
-                      <Input type="password" {...field} />
+                      <div className="relative">
+                        <Input
+                          type={showPassword ? 'text' : 'password'}
+                          {...field}
+                        />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
+                          onClick={() => setShowPassword(!showPassword)}
+                        >
+                          {showPassword ? (
+                            <EyeOff className="h-4 w-4" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
+                          <span className="sr-only">
+                            {showPassword ? 'Hide password' : 'Show password'}
+                          </span>
+                        </Button>
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+              <FormField
+                control={form.control}
+                name="rememberMe"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>Remember me</FormLabel>
+                      <FormDescription>
+                        Stay logged in on this device.
+                      </FormDescription>
+                    </div>
+                  </FormItem>
+                )}
+              />
+
               {authError && (
                 <p className="text-sm font-medium text-destructive">
                   {authError}
