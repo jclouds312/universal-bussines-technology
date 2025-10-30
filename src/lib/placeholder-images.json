@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "prod-1",
+      "description": "Abstract representation of a powerful design suite.",
+      "imageUrl": "https://images.unsplash.com/photo-1585738067728-0033516f4a89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZXNpZ24lMjBzdWl0ZXxlbnwwfHx8fDE3NjE4MjY2MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "design suite"
+    },
+    {
+      "id": "prod-2",
+      "description": "Visual of a cloud-based project management tool.",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageHint": "project management"
+    },
+    {
+      "id": "prod-3",
+      "description": "Iconography for an advanced code editor.",
+      "imageUrl": "https://images.unsplash.com/photo-1566915896913-549d796d2166?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb2RlJTIwZWRpdG9yfGVufDB8fHx8MTc2MTc3Nzc5OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code editor"
+    },
+    {
+      "id": "prod-4",
+      "description": "Representation of a secure VPN service.",
+      "imageUrl": "https://images.unsplash.com/photo-1699294041111-b6b21b3d6526?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxWUE4lMjBzZWN1cml0eXxlbnwwfHx8fDE3NjE4NTQ2MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "VPN security"
+    },
+    {
+      "id": "prod-5",
+      "description": "A collection of high-quality stock photos.",
+      "imageUrl": "https://images.unsplash.com/photo-1667207826586-fd6d3458b54c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdG9jayUyMHBob3Rvc3xlbnwwfHx8fDE3NjE4MjQ3MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stock photos"
+    },
+    {
+      "id": "prod-6",
+      "description": "An e-book on digital marketing strategies.",
+      "imageUrl": "https://images.unsplash.com/photo-1707300272150-c0f50ba6a0d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFya2V0aW5nJTIwZWJvb2t8ZW58MHx8fHwxNzYxODU0NjEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "marketing ebook"
+    },
+    {
+      "id": "prod-7",
+      "description": "A powerful video editing software interface.",
+      "imageUrl": "https://images.unsplash.com/photo-1574717024239-25253f4ef40a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2aWRlbyUyMGVkaXRpbmd8ZW58MHx8fHwxNzYxNzk2Mzk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "video editing"
+    },
+    {
+      "id": "prod-8",
+      "description": "A 3D modeling application showcase.",
+      "imageUrl": "https://images.unsplash.com/photo-1628313388780-fb046760ef1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHwzRCUyMG1vZGVsaW5nfGVufDB8fHx8MTc2MTg1NDYxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "3D modeling"
+    }
+  ]
 }
