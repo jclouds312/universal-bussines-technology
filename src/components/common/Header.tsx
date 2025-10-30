@@ -10,6 +10,7 @@ import {
   Briefcase,
   Users,
   MessageSquareHeart,
+  LayoutDashboard,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -24,10 +25,11 @@ export default function Header() {
     { href: "/#portfolio", label: "Portafolio" },
     { href: "/#testimonials", label: "Testimonios" },
     { href: "/portfolio", label: "Proyectos" },
+    { href: "/dashboard", label: "Dashboard" },
   ];
 
   return (
-    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6 z-50">
+    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
       <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
         <Link
           href="/"
@@ -90,6 +92,12 @@ export default function Header() {
                 <Mail className="h-5 w-5" />
                 <span className="sr-only">Contacto</span>
             </a>
+        </Button>
+        <Button asChild variant="ghost" size="icon">
+          <Link href="/dashboard">
+            <LayoutDashboard className="h-5 w-5" />
+            <span className="sr-only">Dashboard</span>
+          </Link>
         </Button>
         <Button asChild variant="ghost" size="icon">
           <Link href="/login">
