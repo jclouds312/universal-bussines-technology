@@ -35,6 +35,24 @@
       "description": "Sistema de reservas con calendario integrado.",
       "imageUrl": "https://images.unsplash.com/photo-1541782478396-79c8d990b2e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxib29raW5nJTIwc3lzdGVtfGVufDB8fHx8MTc2MTg1NDk0MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "booking system"
+    },
+    {
+      "id": "servicio-7",
+      "description": "Mantenimiento web y soporte técnico.",
+      "imageUrl": "https://images.unsplash.com/photo-1604149312346-aca6a2a742c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3ZWIlMjBtYWludGVuYW5jZXxlbnwwfHx8fDE3NjE4NTUxODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "web maintenance"
+    },
+    {
+      "id": "servicio-8",
+      "description": "Servicios de optimización para motores de búsqueda (SEO).",
+      "imageUrl": "https://images.unsplash.com/photo-1721368322826-55336d912c2a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxTRU8lMjBvcHRpbWl6YXRpb258ZW58MHx8fHwxNzYxODU1MTgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "SEO optimization"
+    },
+    {
+      "id": "servicio-9",
+      "description": "Campañas de marketing digital y gestión de redes sociales.",
+      "imageUrl": "https://images.unsplash.com/photo-1557838923-2985c318be48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwbWFya2V0aW5nfGVufDB8fHx8MTc2MTgyNTIyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital marketing"
     }
   ]
 }
