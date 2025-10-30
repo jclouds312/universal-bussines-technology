@@ -19,10 +19,9 @@ export function initiateEmailSignUp(
   email: string,
   password: string
 ): void {
-  // Use session persistence for sign-up by default
-  setPersistence(authInstance, browserSessionPersistence).then(() => {
-    createUserWithEmailAndPassword(authInstance, email, password);
-  });
+  // This is a non-blocking call.
+  // The sign-up page now uses a blocking call directly.
+  createUserWithEmailAndPassword(authInstance, email, password);
 }
 
 /** Initiate email/password sign-in (non-blocking). */

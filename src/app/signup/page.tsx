@@ -21,11 +21,10 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuth, useUser } from '@/firebase';
-import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { AuthError } from 'firebase/auth';
+import { AuthError, createUserWithEmailAndPassword } from 'firebase/auth';
 
 const FormSchema = z
   .object({
@@ -61,37 +60,35 @@ export default function SignupPage() {
   });
 
   useEffect(() => {
-    if (auth) {
-      const unsubscribe = auth.onAuthStateChanged(
-        (user) => {
-          if (user) {
-            router.push('/profile');
-          }
-        },
-        (error) => {
-          const authError = error as AuthError;
-          let errorMessage = 'An unexpected error occurred.';
-          if (authError.code === 'auth/email-already-in-use') {
-            errorMessage = 'This email is already registered.';
-          } else {
-            errorMessage = authError.message;
-          }
-          setAuthError(errorMessage);
-          toast({
-            variant: 'destructive',
-            title: 'Sign Up Failed',
-            description: errorMessage,
-          });
-        }
-      );
-      return () => unsubscribe();
+    if (!isUserLoading && user) {
+      router.push('/profile');
     }
-  }, [auth, router, toast]);
+  }, [user, isUserLoading, router]);
 
-  const onSubmit = (data: FormData) => {
+  const onSubmit = async (data: FormData) => {
     setAuthError(null);
     if (auth) {
-      initiateEmailSignUp(auth, data.email, data.password);
+      try {
+        await createUserWithEmailAndPassword(auth, data.email, data.password);
+        // onAuthStateChanged in useUser hook will handle the redirect
+      } catch (error) {
+        const authError = error as AuthError;
+        let errorMessage = 'An unexpected error occurred.';
+        switch (authError.code) {
+          case 'auth/email-already-in-use':
+            errorMessage = 'This email is already registered.';
+            break;
+          default:
+            errorMessage = authError.message;
+            break;
+        }
+        setAuthError(errorMessage);
+        toast({
+          variant: 'destructive',
+          title: 'Sign Up Failed',
+          description: errorMessage,
+        });
+      }
     }
   };
 
@@ -99,6 +96,7 @@ export default function SignupPage() {
     return <p>Loading...</p>;
   }
 
+  // Do not render the page if the user is already logged in
   if (user) {
     return null;
   }
