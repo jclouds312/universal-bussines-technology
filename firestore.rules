@@ -1,215 +1,251 @@
 /**
- * @fileoverview Firestore Security Rules for the Digital Emporium application.
+ * @fileoverview Firestore Security Rules for the Digital Emporium.
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for personal data while allowing public read access to product information.
- * Administrative privileges are managed through a dedicated `/roles_admin/{userId}` collection.
+ * This ruleset enforces a strict user-ownership model for user-specific data
+ * (orders, wishlist items, recommendations). Products and portfolio items are publicly
+ * readable, but write access is restricted. Administrative privileges are
+ * managed via the `/roles_admin/{userId}` collection.
  *
  * Data Structure:
- * - `/users/{userId}`: Stores user profile information. All user-specific data is nested under this path.
- * - `/products/{productId}`: Stores product information, including demo links.
- * - `/roles_admin/{userId}`: Stores admin user IDs; document existence confers admin status.
+ * - /users/{userId}: Stores user profile information. This path is the root for all user-owned data.
+ * - /users/{userId}/orders/{orderId}: Stores orders placed by a specific user.
+ * - /users/{userId}/orders/{orderId}/orderItems/{orderItemId}: Stores individual items within an order.
+ * - /users/{userId}/wishlistItems/{wishlistItemId}: Stores items in a user's wishlist.
+ * - /users/{userId}/recommendations/{recommendationId}: Stores product recommendations for a user.
+ * - /products/{productId}: Stores product information. Publicly readable.
+ * - /roles_admin/{userId}: Indicates admin privileges.
+ * - /portfolio/{portfolioItemId}: Stores portfolio items. Publicly readable.
  *
  * Key Security Decisions:
- * - Users can only access their own data (orders, wishlist items, recommendations).
- * - Product information (including demo links) is publicly readable, but only admins can create, update, or delete products.
- * - User listing is disallowed to prevent unauthorized data scraping.
- *
- * Denormalization for Authorization:
- * - Product documents do not have an explicit 'ownerId' field. Instead, admin privileges are determined by membership in the `/roles_admin/{userId}` collection.
- *
- * Structural Segregation:
- * - Public product data and private user data are stored in separate top-level collections to optimize security and query performance.
+ * - Users can only access their own data (orders, wishlist, recommendations).
+ * - Products and portfolio items are publicly readable.
+ * - Only authenticated admins can create, update, or delete products and portfolio items.
+ * - User listing is disallowed for privacy reasons.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Checks if the user is signed in.
-     * @path N/A
-     * @allow N/A
-     * @deny N/A
-     * @principle Ensures that only authenticated users can access certain resources.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * @description Checks if the user is the owner of the resource.
-     * @path N/A
-     * @allow N/A
-     * @deny N/A
-     * @principle Enforces user-based access control.
-     */
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-
-    /**
-     * @description Checks if the user is an existing owner of the resource.
-     * @path N/A
-     * @allow N/A
-     * @deny N/A
-     * @principle Ensures that destructive operations are only performed on existing documents.
-     */
-    function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
-    }
-
-    /**
-     * @description Checks if the user is an admin by verifying the existence of a document in the `/roles_admin/{userId}` collection.
-     * @path N/A
-     * @allow N/A
-     * @deny N/A
-     * @principle Grants elevated privileges to administrative users.
-     */
-    function isAdmin() {
-      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
-    }
-
-    /**
-     * @description Rules for the /users/{userId} collection.
+     * @description Allows users to manage their own profile data.
      * @path /users/{userId}
-     * @allow (create) - User with auth UID 'user_abc' can create their own profile at /users/user_abc.
-     * @deny (create) - User with auth UID 'user_abc' cannot create a profile at /users/user_xyz.
-     * @allow (get) - User with auth UID 'user_abc' can read their own profile at /users/user_abc.
-     * @deny (get) - User with auth UID 'user_abc' cannot read the profile of user 'user_xyz' at /users/user_xyz.
-     * @allow (update) - User with auth UID 'user_abc' can update their own profile at /users/user_abc.
-     * @deny (update) - User with auth UID 'user_abc' cannot update the profile of user 'user_xyz' at /users/user_xyz.
-     * @allow (delete) - User with auth UID 'user_abc' can delete their own profile at /users/user_abc.
-     * @deny (delete) - User with auth UID 'user_abc' cannot delete the profile of user 'user_xyz' at /users/user_xyz.
-     * @principle Enforces document ownership for all operations.
+     * @allow (create) User with matching userId can create their profile.
+     * @allow (get, update, delete) User with matching userId can access and modify their profile.
+     * @deny (create) User cannot create a profile with a mismatched userId.
+     * @deny (list) Users cannot list all user profiles.
+     * @principle Enforces document ownership for user profiles.
      */
     match /users/{userId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
       allow get: if isOwner(userId);
       allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Rules for the /users/{userId}/orders/{orderId} collection.
-     * @path /users/{userId}/orders/{orderId}
-     * @allow (create) - User with auth UID 'user_abc' can create an order in their own user path at /users/user_abc/orders/order_123.
-     * @deny (create) - User with auth UID 'user_abc' cannot create an order in another user's path at /users/user_xyz/orders/order_123.
-     * @allow (get) - User with auth UID 'user_abc' can read their own order at /users/user_abc/orders/order_123.
-     * @deny (get) - User with auth UID 'user_abc' cannot read another user's order at /users/user_xyz/orders/order_123.
-     * @allow (update) - User with auth UID 'user_abc' can update their own order at /users/user_abc/orders/order_123.
-     * @deny (update) - User with auth UID 'user_abc' cannot update another user's order at /users/user_xyz/orders/order_123.
-     * @allow (delete) - User with auth UID 'user_abc' can delete their own order at /users/user_abc/orders/order_123.
-     * @deny (delete) - User with auth UID 'user_abc' cannot delete another user's order at /users/user_xyz/orders/order_123.
-     * @principle Enforces document ownership for all operations.
-     */
-    match /users/{userId}/orders/{orderId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Rules for the /users/{userId}/orders/{orderId}/orderItems/{orderItemId} collection.
-     * @path /users/{userId}/orders/{orderId}/orderItems/{orderItemId}
-     * @allow (create) - User with auth UID 'user_abc' can create an order item in their own order path.
-     * @deny (create) - User with auth UID 'user_abc' cannot create an order item in another user's order path.
-     * @allow (get) - User with auth UID 'user_abc' can read their own order item.
-     * @deny (get) - User with auth UID 'user_abc' cannot read another user's order item.
-     * @allow (update) - User with auth UID 'user_abc' can update their own order item.
-     * @deny (update) - User with auth UID 'user_abc' cannot update another user's order item.
-     * @allow (delete) - User with auth UID 'user_abc' can delete their own order item.
-     * @deny (delete) - User with auth UID 'user_abc' cannot delete another user's order item.
-     * @principle Enforces document ownership for all operations.
-     */
-    match /users/{userId}/orders/{orderId}/orderItems/{orderItemId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
       allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Rules for the /users/{userId}/wishlistItems/{wishlistItemId} collection.
+     * @description Allows users to manage their orders.
+     * @path /users/{userId}/orders/{orderId}
+     * @allow (create) User with matching userId can create orders.
+     * @allow (get, update, delete) User with matching userId can access and modify their orders.
+     * @deny (create) User cannot create orders with a mismatched userId.
+     * @deny (list) Users cannot list all orders for all users.
+     * @principle Enforces document ownership for orders.
+     */
+    match /users/{userId}/orders/{orderId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows users to manage order items within their orders.
+     * @path /users/{userId}/orders/{orderId}/orderItems/{orderItemId}
+     * @allow (create) User with matching userId can create order items within their orders.
+     * @allow (get, update, delete) User with matching userId can access and modify their order items.
+     * @deny (create) User cannot create order items with a mismatched userId or orderId.
+     * @deny (list) Users cannot list all order items for all users and orders.
+     * @principle Enforces document ownership for order items.
+     */
+    match /users/{userId}/orders/{orderId}/orderItems/{orderItemId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows users to manage their wishlist items.
      * @path /users/{userId}/wishlistItems/{wishlistItemId}
-     * @allow (create) - User with auth UID 'user_abc' can create a wishlist item in their own user path.
-     * @deny (create) - User with auth UID 'user_abc' cannot create a wishlist item in another user's path.
-     * @allow (get) - User with auth UID 'user_abc' can read their own wishlist item.
-     * @deny (get) - User with auth UID 'user_abc' cannot read another user's wishlist item.
-     * @allow (update) - User with auth UID 'user_abc' can update their own wishlist item.
-     * @deny (update) - User with auth UID 'user_abc' cannot update another user's wishlist item.
-     * @allow (delete) - User with auth UID 'user_abc' can delete their own wishlist item.
-     * @deny (delete) - User with auth UID 'user_abc' cannot delete another user's wishlist item.
-     * @principle Enforces document ownership for all operations.
+     * @allow (create) User with matching userId can create wishlist items.
+     * @allow (get, update, delete) User with matching userId can access and modify their wishlist items.
+     * @deny (create) User cannot create wishlist items with a mismatched userId.
+     * @deny (list) Users cannot list all wishlist items for all users.
+     * @principle Enforces document ownership for wishlist items.
      */
     match /users/{userId}/wishlistItems/{wishlistItemId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
       allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Rules for the /users/{userId}/recommendations/{recommendationId} collection.
+     * @description Allows users to manage their product recommendations.
      * @path /users/{userId}/recommendations/{recommendationId}
-     * @allow (create) - User with auth UID 'user_abc' can create a recommendation in their own user path.
-     * @deny (create) - User with auth UID 'user_abc' cannot create a recommendation in another user's path.
-     * @allow (get) - User with auth UID 'user_abc' can read their own recommendation.
-     * @deny (get) - User with auth UID 'user_abc' cannot read another user's recommendation.
-     * @allow (update) - User with auth UID 'user_abc' can update their own recommendation.
-     * @deny (update) - User with auth UID 'user_abc' cannot update another user's recommendation.
-     * @allow (delete) - User with auth UID 'user_abc' can delete their own recommendation.
-     * @deny (delete) - User with auth UID 'user_abc' cannot delete another user's recommendation.
-     * @principle Enforces document ownership for all operations.
+     * @allow (create) User with matching userId can have recommendations created for them.
+     * @allow (get, update, delete) User with matching userId can access and modify their recommendations.
+     * @deny (create) User cannot create recommendations with a mismatched userId.
+     * @deny (list) Users cannot list all recommendations for all users.
+     * @principle Enforces document ownership for recommendations.
      */
     match /users/{userId}/recommendations/{recommendationId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
       allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Rules for the /products/{productId} collection.
+     * @description Allows public read access to products, but restricts write access to admins.
      * @path /products/{productId}
-     * @allow (get) - Any user can read product information.
-     * @deny (create) - Non-admin users cannot create products.
-     * @allow (create) - Admin users can create products.
-     * @deny (update) - Non-admin users cannot update products.
-     * @allow (update) - Admin users can update products.
-     * @deny (delete) - Non-admin users cannot delete products.
-     * @allow (delete) - Admin users can delete products.
-     * @principle Allows public read access with admin-only writes.
+     * @allow (get, list) Any user can read product information.
+     * @allow (create, update, delete) Only admins can create, update, or delete products.
+     * @deny (create, update, delete) Non-admins cannot modify product information.
+     * @principle Public read, admin-only write access for products.
      */
     match /products/{productId} {
+      function isAdmin() {
+        return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+      }
+
+      function isSignedIn() {
+          return request.auth != null;
+      }
+
       allow get: if true;
       allow list: if true;
-      allow create: if isAdmin();
-      allow update: if isAdmin() && resource != null;
-      allow delete: if isAdmin() && resource != null;
+      allow create: if isSignedIn() && isAdmin();
+      allow update: if isSignedIn() && isAdmin();
+      allow delete: if isSignedIn() && isAdmin();
     }
 
-     /**
-      * @description Rules for the /roles_admin/{userId} collection.
-      * @path /roles_admin/{userId}
-      * @allow (create) - Only an existing admin can create another admin.  This requires a more complex bootstrapping process for the first admin.
-      * @deny (create) - Non-admin users cannot create admin roles.
-      * @allow (get) - Any signed-in user can check for admin status.
-      * @deny (update) - Admin status cannot be modified after creation.
-      * @deny (delete) - Only an existing admin can remove another admin.
-      * @principle Restricts admin role management to existing administrators.
-      */
-    match /roles_admin/{userId} {
-        allow get: if isSignedIn();
+    /**
+     * @description Restricts access to the admin role collection.
+     * @path /roles_admin/{userId}
+     * @allow (get) Only the user themselves can read their admin status (if they are an admin).
+     * @allow (create) Only an admin (another admin) can assign admin role.
+     * @deny (list) No one can list all admins
+     * @deny (create, update, delete) Non-admins cannot create, update, or delete admin roles.
+     */
+     match /roles_admin/{userId} {
+        function isSignedIn() {
+            return request.auth != null;
+        }
+
+        function isAdmin() {
+            return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+        }
+
+        function isOwner(userId) {
+          return request.auth.uid == userId;
+        }
+
+        allow get: if isOwner(userId);
         allow list: if false;
-        allow create: if isAdmin();
-        allow update: if false;
-        allow delete: if isAdmin() && resource != null;
+        allow create: if isSignedIn() && isAdmin();
+        allow update: if isSignedIn() && isAdmin() && resource.data.userId == request.auth.uid;
+        allow delete: if isSignedIn() && isAdmin();
+    }
+
+    /**
+     * @description Allows public read access to portfolio items, but restricts write access to admins.
+     * @path /portfolio/{portfolioItemId}
+     * @allow (get, list) Any user can read portfolio item information.
+     * @allow (create, update, delete) Only admins can create, update, or delete portfolio items.
+     * @deny (create, update, delete) Non-admins cannot modify portfolio item information.
+     * @principle Public read, admin-only write access for portfolio items.
+     */
+    match /portfolio/{portfolioItemId} {
+      function isAdmin() {
+        return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+      }
+
+      function isSignedIn() {
+          return request.auth != null;
+      }
+
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && isAdmin();
+      allow update: if isSignedIn() && isAdmin();
+      allow delete: if isSignedIn() && isAdmin();
     }
   }
 }
