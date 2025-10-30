@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/button';
 import { products } from '@/lib/products';
 import ProductCard from '@/components/products/ProductCard';
 import Recommendations from '@/components/ai/Recommendations';
-import { ArrowRight, Mail, Star, Users } from 'lucide-react';
+import { ArrowRight, Mail, Star, Users, Briefcase } from 'lucide-react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { portfolio } from '@/lib/portfolio';
 
 export default function Home() {
   return (
@@ -16,10 +17,10 @@ export default function Home() {
           <div className="grid max-w-[1300px] mx-auto gap-4 px-4 sm:px-6 md:px-10 md:grid-cols-2 md:gap-16">
             <div>
               <h1 className="lg:leading-tighter text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl xl:text-[3.4rem] 2xl:text-[3.75rem] font-headline">
-                Soluciones Tecnológicas para tu Negocio
+                Soluciones Tecnológicas Innovadoras para tu Negocio
               </h1>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-4">
-                Ofrecemos software de diseño, sistemas web personalizados, eCommerce, y APIs con IA para potenciar tu empresa.
+                En Universal Business Technology, transformamos tus ideas en realidad. Ofrecemos software de vanguardia, diseño gráfico de alto impacto, y sistemas web personalizados, incluyendo eCommerce y APIs con Inteligencia Artificial, para potenciar el crecimiento y la eficiencia de tu empresa.
               </p>
               <div className="space-x-4 mt-6">
                 <Button asChild size="lg" variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">
@@ -49,43 +50,54 @@ export default function Home() {
       </section>
 
       <section id="about-us" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
-        <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
-          <div className="space-y-3">
-            <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">
-              Sobre Nosotros
-            </h2>
-            <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Somos un equipo apasionado por la tecnología, dedicado a crear soluciones innovadoras que impulsan el crecimiento de nuestros clientes.
-            </p>
-          </div>
-          <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-3">
-            <div className="grid gap-1 text-center">
-                <Users className="h-10 w-10 mx-auto text-primary"/>
-                <h3 className="text-lg font-bold">Equipo Experto</h3>
-                <p className="text-sm text-muted-foreground">Profesionales con años de experiencia en desarrollo, diseño y marketing.</p>
+        <div className="container px-4 md:px-6">
+            <div className="grid gap-10 sm:px-10 md:gap-16 md:grid-cols-2">
+                <div className="space-y-4">
+                    <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Sobre Nosotros</div>
+                    <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">
+                        Apasionados por la Innovación y la Excelencia
+                    </h2>
+                    <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
+                        Somos un equipo de profesionales dedicados a crear soluciones tecnológicas que no solo cumplen, sino que superan las expectativas. Nuestra misión es ser el socio estratégico que impulse el crecimiento sostenible de nuestros clientes a través de la tecnología y el diseño de alta calidad.
+                    </p>
+                </div>
+                <div className="flex flex-col items-start space-y-4">
+                    <div className="grid gap-6">
+                        <div className="flex items-start gap-4">
+                            <Users className="h-10 w-10 mt-1 text-primary"/>
+                            <div className="grid gap-1">
+                                <h3 className="text-lg font-bold">Equipo Experto y Multidisciplinario</h3>
+                                <p className="text-sm text-muted-foreground">Contamos con desarrolladores, diseñadores gráficos, expertos en marketing digital y especialistas en IA, todos unidos para ofrecerte un servicio integral y de primer nivel.</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-4">
+                            <Star className="h-10 w-10 mt-1 text-primary"/>
+                            <div className="grid gap-1">
+                                <h3 className="text-lg font-bold">Compromiso con la Calidad</h3>
+                                <p className="text-sm text-muted-foreground">Entregamos productos robustos, escalables y seguros, utilizando las últimas tecnologías y siguiendo los más altos estándares de la industria para garantizar resultados excepcionales.</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-4">
+                            <Mail className="h-10 w-10 mt-1 text-primary"/>
+                            <div className="grid gap-1">
+                                <h3 className="text-lg font-bold">Soporte Continuo y Personalizado</h3>
+                                <p className="text-sm text-muted-foreground">Tu éxito es nuestro éxito. Ofrecemos acompañamiento constante y soporte técnico post-lanzamiento para asegurar que tu solución tecnológica funcione siempre a la perfección.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div className="grid gap-1 text-center">
-                <Star className="h-10 w-10 mx-auto text-primary"/>
-                <h3 className="text-lg font-bold">Enfoque en Calidad</h3>
-                <p className="text-sm text-muted-foreground">Entregamos productos robustos, escalables y con los más altos estándares.</p>
-            </div>
-            <div className="grid gap-1 text-center">
-                <Mail className="h-10 w-10 mx-auto text-primary"/>
-                <h3 className="text-lg font-bold">Soporte Continuo</h3>
-                <p className="text-sm text-muted-foreground">Ofrecemos acompañamiento y soporte técnico para garantizar tu éxito.</p>
-            </div>
-          </div>
         </div>
       </section>
-
 
       <section id="featured-products" className="w-full py-12 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Nuestros Servicios</h2>
+              <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Servicios</div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Nuestras Soluciones a Medida</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Soluciones a medida para impulsar tu presencia digital y eficiencia operativa.
+                Desde la concepción de una idea hasta su implementación y mantenimiento, ofrecemos un abanico de servicios diseñados para impulsar tu presencia digital y optimizar la eficiencia operativa de tu negocio.
               </p>
             </div>
           </div>
@@ -97,13 +109,57 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
+      <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
+        <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <div className="space-y-2">
+                    <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Portafolio</div>
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Nuestro Trabajo Reciente</h2>
+                    <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                        Explora algunos de los proyectos que hemos entregado con éxito, demostrando nuestra capacidad para crear soluciones web y de software de alta calidad para una variedad de industrias.
+                    </p>
+                </div>
+            </div>
+            <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                {portfolio.slice(0, 6).map((item) => (
+                    <Card key={item.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                        <Link href={item.url} target="_blank" rel="noopener noreferrer">
+                            <CardHeader className="p-0">
+                                <Image
+                                    alt={item.title}
+                                    className="aspect-video w-full object-cover"
+                                    height={225}
+                                    src={item.imageUrl}
+                                    width={400}
+                                    data-ai-hint={item.imageHint}
+                                />
+                            </CardHeader>
+                            <CardContent className="p-4">
+                                <CardTitle className="text-lg font-semibold leading-tight mb-1">{item.title}</CardTitle>
+                                <p className="text-sm text-muted-foreground">{item.description}</p>
+                            </CardContent>
+                        </Link>
+                    </Card>
+                ))}
+            </div>
+            <div className="text-center mt-12">
+                <Button asChild>
+                    <Link href="/portfolio">
+                        Ver Portafolio Completo <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+            </div>
+        </div>
+      </section>
+
+      <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Lo que dicen nuestros clientes</h2>
+              <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Testimonios</div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">La Voz de Nuestros Clientes</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Estamos orgullosos de haber ayudado a grandes empresas a alcanzar sus metas.
+                La satisfacción de nuestros clientes es nuestro mayor orgullo. Estamos felices de haber contribuido al éxito de grandes empresas y emprendedores a alcanzar sus metas tecnológicas.
               </p>
             </div>
           </div>
@@ -122,7 +178,7 @@ export default function Home() {
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-sm">"El sistema web que desarrollaron para nosotros superó todas las expectativas. El equipo es profesional, rápido y muy competente."</p>
+                <p className="text-sm">"El sistema web a medida que Universal Business Technology desarrolló para nosotros no solo cumplió, sino que superó todas nuestras expectativas. El equipo demostró ser profesional, ágil y altamente competente en cada fase del proyecto."</p>
               </CardContent>
             </Card>
             <Card>
@@ -139,7 +195,7 @@ export default function Home() {
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-sm">"La integración con IA que nos proporcionaron ha revolucionado nuestra forma de trabajar. ¡Totalmente recomendados!"</p>
+                <p className="text-sm">"La integración con la API de IA que nos proporcionaron ha sido un antes y un después, revolucionando nuestra forma de trabajar y analizar datos. Son un equipo innovador. ¡Totalmente recomendados!"</p>
               </CardContent>
             </Card>
             <Card>
@@ -156,7 +212,7 @@ export default function Home() {
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-sm">"El diseño de nuestra landing page es espectacular. Hemos visto un aumento del 50% en conversiones desde que la lanzamos."</p>
+                <p className="text-sm">"El diseño de nuestra nueva landing page es simplemente espectacular. Hemos visto un increíble aumento del 50% en conversiones desde que la lanzamos. La atención al detalle fue impecable."</p>
               </CardContent>
             </Card>
           </div>

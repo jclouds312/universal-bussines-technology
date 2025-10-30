@@ -5,21 +5,25 @@ import {
   Menu,
   Package2,
   Search,
-  ShoppingBag,
   User,
-  Heart,
-  Mail
+  Mail,
+  Briefcase,
+  Users,
+  MessageSquareHeart,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Badge } from "@/components/ui/badge";
 
 export default function Header() {
   const navLinks = [
     { href: "/", label: "Inicio" },
+    { href: "/#about-us", label: "Nosotros" },
     { href: "/#featured-products", label: "Servicios" },
+    { href: "/#portfolio", label: "Portafolio" },
+    { href: "/#testimonials", label: "Testimonios" },
+    { href: "/portfolio", label: "Proyectos" },
   ];
 
   return (

@@ -9,3 +9,13 @@ export interface Product {
   rating: number;
   reviews: number;
 }
+
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  description: string;
+  url: string;
+  imageUrl: string;
+  imageHint: string;
+  category: 'Tienda Online' | 'Web Comercial' | 'App Móvil' | 'Dashboard';
+}
