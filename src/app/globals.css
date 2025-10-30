@@ -101,13 +101,13 @@
     margin: -2px;
     border-radius: inherit;
     background: linear-gradient(to right, hsl(var(--neon-gold)), hsl(var(--neon-cyan)));
-    animation: gradient-animation-border 5s ease-in-out infinite;
+    animation: gradient-animation 5s ease-in-out infinite;
     background-size: 200% 200%;
   }
   
   .animated-gradient {
     animation: gradient-animation 15s ease infinite;
-    background: linear-gradient(-45deg, #23a6d5, #23d5ab, #3b23d5, #d5237f);
+    background: linear-gradient(-45deg, #ffafbd, #ffc3a0, #2193b0, #6dd5ed);
     background-size: 400% 400%;
   }
   
@@ -126,11 +126,5 @@
     100% {
       background-position: 0% 50%;
     }
-  }
-
-  @keyframes gradient-animation-border {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
   }
 }
