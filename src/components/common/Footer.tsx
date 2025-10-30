@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { Package2, Mail, Phone, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Package2, Mail, Phone, Facebook, Instagram, Linkedin, Github } from "lucide-react";
 
-const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
+const GitLabIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
         fill="currentColor"
         {...props}
     >
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        <path d="M23.955 13.587l-1.34-4.124L19.503 2.18a.563.563 0 0 0-1.07.017l-2.41 7.413H7.98l-2.41-7.413a.563.563 0 0 0-1.07-.017L1.387 9.463.045 13.587a.43.43 0 0 0 .163.535l11.4 8.55a.555.555 0 0 0 .66 0l11.4-8.55a.43.43 0 0 0 .187-.535z" />
     </svg>
 );
 
@@ -40,7 +40,8 @@ export default function Footer() {
               <a href="#" target="_blank" className="text-[#1877F2] hover:text-opacity-80"><Facebook className="h-6 w-6" /></a>
               <a href="#" target="_blank" className="text-[#E4405F] hover:text-opacity-80"><Instagram className="h-6 w-6" /></a>
               <a href="#" target="_blank" className="text-[#0A66C2] hover:text-opacity-80"><Linkedin className="h-6 w-6" /></a>
-               <a href="#" target="_blank" className="text-foreground hover:text-opacity-80"><XIcon className="h-6 w-6" /></a>
+              <a href="#" target="_blank" className="text-[#181717] dark:text-white hover:text-opacity-80"><Github className="h-6 w-6" /></a>
+              <a href="#" target="_blank" className="text-[#FC6D26] hover:text-opacity-80"><GitLabIcon className="h-6 w-6" /></a>
            </div>
         </div>
       </div>
