@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Star, Heart, ShoppingCart } from "lucide-react";
+import { Star, Mail } from "lucide-react";
 import { type Product } from "@/lib/types";
 import {
   Card,
@@ -31,10 +31,6 @@ export default function ProductCard({ product }: ProductCardProps) {
             data-ai-hint={product.imageHint}
           />
         </Link>
-        <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-background/70 hover:bg-background rounded-full">
-            <Heart className="w-5 h-5 text-muted-foreground hover:text-red-500" />
-            <span className="sr-only">Add to wishlist</span>
-        </Button>
       </CardHeader>
       <CardContent className="p-4 flex-grow">
         <Badge variant="outline" className="mb-2">{product.category}</Badge>
@@ -46,14 +42,16 @@ export default function ProductCard({ product }: ProductCardProps) {
             <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
             <span>{product.rating}</span>
           </div>
-          <span>({product.reviews} reviews)</span>
+          <span>({product.reviews} reseñas)</span>
         </div>
+        <p className="text-sm text-muted-foreground mt-2">{product.description}</p>
       </CardContent>
-      <CardFooter className="p-4 pt-0 flex justify-between items-center">
-        <p className="text-xl font-bold text-primary">${product.price}</p>
-        <Button size="sm" variant="outline">
-          <ShoppingCart className="mr-2 h-4 w-4" />
-          Add to Cart
+      <CardFooter className="p-4 pt-0">
+        <Button asChild size="sm" className="w-full">
+           <a href="mailto:universalserviciostec@gmail.com?subject=Consulta%20sobre%20el%20servicio:%20'Software%20de%20Diseño%20Gráfico'">
+                <Mail className="mr-2 h-4 w-4" />
+                Solicitar Cotización
+            </a>
         </Button>
       </CardFooter>
     </Card>

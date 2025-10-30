@@ -8,6 +8,7 @@ import {
   ShoppingBag,
   User,
   Heart,
+  Mail
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -17,10 +18,8 @@ import { Badge } from "@/components/ui/badge";
 
 export default function Header() {
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/products", label: "Products" },
-    { href: "/wishlist", label: "Wishlist" },
-    { href: "/profile/orders", label: "Orders" },
+    { href: "/", label: "Inicio" },
+    { href: "/#featured-products", label: "Servicios" },
   ];
 
   return (
@@ -31,7 +30,7 @@ export default function Header() {
           className="flex items-center gap-2 text-lg font-semibold md:text-base"
         >
           <Package2 className="h-6 w-6 text-primary" />
-          <span className="font-bold">Digital Emporium</span>
+          <span className="font-bold">Universal Biz Tech</span>
         </Link>
         {navLinks.map((link) => (
           <Link
@@ -57,7 +56,7 @@ export default function Header() {
               className="flex items-center gap-2 text-lg font-semibold"
             >
               <Package2 className="h-6 w-6 text-primary" />
-              <span className="sr-only">Digital Emporium</span>
+              <span className="sr-only">Universal Business Technology</span>
             </Link>
             {navLinks.map((link) => (
               <Link
@@ -77,24 +76,16 @@ export default function Header() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search products..."
+              placeholder="Buscar servicios..."
               className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
             />
           </div>
         </form>
-        <Button asChild variant="ghost" size="icon" className="relative">
-          <Link href="/wishlist">
-            <Heart className="h-5 w-5" />
-            <span className="sr-only">Wishlist</span>
-            <Badge className="absolute -top-2 -right-2 px-1.5 py-0.5 text-xs" variant="destructive">3</Badge>
-          </Link>
-        </Button>
-        <Button asChild variant="ghost" size="icon" className="relative">
-          <Link href="/cart">
-            <ShoppingBag className="h-5 w-5" />
-            <span className="sr-only">Shopping Cart</span>
-            <Badge className="absolute -top-2 -right-2 px-1.5 py-0.5 text-xs">2</Badge>
-          </Link>
+         <Button asChild variant="ghost" size="icon">
+            <a href="mailto:universalserviciostec@gmail.com">
+                <Mail className="h-5 w-5" />
+                <span className="sr-only">Contacto</span>
+            </a>
         </Button>
         <Button asChild variant="ghost" size="icon">
           <Link href="/login">

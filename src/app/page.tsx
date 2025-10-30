@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { products } from '@/lib/products';
 import ProductCard from '@/components/products/ProductCard';
 import Recommendations from '@/components/ai/Recommendations';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -13,24 +13,30 @@ export default function Home() {
           <div className="grid max-w-[1300px] mx-auto gap-4 px-4 sm:px-6 md:px-10 md:grid-cols-2 md:gap-16">
             <div>
               <h1 className="lg:leading-tighter text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl xl:text-[3.4rem] 2xl:text-[3.75rem] font-headline">
-                Discover Your Next Favorite Digital Tool
+                Soluciones Tecnológicas para tu Negocio
               </h1>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-4">
-                Explore our curated collection of software and digital products designed to boost your productivity and creativity.
+                Ofrecemos software de diseño, sistemas web personalizados, eCommerce, y APIs con IA para potenciar tu empresa.
               </p>
               <div className="space-x-4 mt-6">
                 <Button asChild size="lg" variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">
                   <Link href="#featured-products">
-                    Explore Products
+                    Explorar Servicios
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
+                </Button>
+                 <Button asChild size="lg" variant="outline">
+                  <a href="mailto:universalserviciostec@gmail.com?subject=Solicitud%20de%20Reserva%20o%20Consulta">
+                    <Mail className="mr-2 h-5 w-5" />
+                    Reservar Consulta
+                  </a>
                 </Button>
               </div>
             </div>
             <div className="flex justify-center">
               <img
-                src="https://picsum.photos/seed/hero/600/400"
-                data-ai-hint="digital abstract"
+                src="https://picsum.photos/seed/hero-tech/600/400"
+                data-ai-hint="business technology"
                 alt="Hero"
                 className="mx-auto aspect-video overflow-hidden rounded-xl object-cover"
               />
@@ -45,14 +51,14 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Featured Products</h2>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Nuestros Servicios</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Handpicked software and digital assets to elevate your workflow.
+                Soluciones a medida para impulsar tu presencia digital y eficiencia operativa.
               </p>
             </div>
           </div>
-          <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-12">
-            {products.slice(0, 8).map((product) => (
+          <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8 mt-12">
+            {products.slice(0, 6).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

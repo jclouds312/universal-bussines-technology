@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Star, Heart, ShoppingCart, CheckCircle, Shield } from "lucide-react";
+import { Star, Heart, ShoppingCart, CheckCircle, Shield, Mail } from "lucide-react";
 
 import { products } from "@/lib/products";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
     notFound();
   }
 
-  const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+  const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3);
 
   return (
     <div className="bg-background">
@@ -44,33 +44,31 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                     />
                   ))}
                 </div>
-                <span className="text-sm text-muted-foreground">{product.reviews} reviews</span>
+                <span className="text-sm text-muted-foreground">{product.reviews} reseñas</span>
               </div>
             </div>
             <p className="text-muted-foreground text-lg">{product.description}</p>
             <Separator />
             <div>
-              <p className="text-4xl font-bold text-primary">${product.price}</p>
-              <p className="text-sm text-muted-foreground">One-time purchase</p>
+              <p className="text-4xl font-bold text-primary">Precio Personalizado</p>
+              <p className="text-sm text-muted-foreground">Contacta para una cotización</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
-              <Button size="lg" className="flex-1 bg-accent hover:bg-accent/90">
-                <ShoppingCart className="mr-2 h-5 w-5" />
-                Add to Cart
-              </Button>
-              <Button size="lg" variant="outline" className="flex-1">
-                <Heart className="mr-2 h-5 w-5" />
-                Add to Wishlist
+              <Button asChild size="lg" className="flex-1 bg-accent hover:bg-accent/90">
+                <a href={`mailto:universalserviciostec@gmail.com?subject=Solicitud%20de%20Cotización:%20${encodeURIComponent(product.name)}`}>
+                  <Mail className="mr-2 h-5 w-5" />
+                  Solicitar Cotización
+                </a>
               </Button>
             </div>
             <div className="flex flex-col gap-2 text-sm">
                 <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span>Instant Digital Delivery</span>
+                    <span>Desarrollo Ágil y Profesional</span>
                 </div>
                 <div className="flex items-center gap-2">
                     <Shield className="w-4 h-4 text-green-500" />
-                    <span>Secure Transaction</span>
+                    <span>Soporte y Garantía</span>
                 </div>
             </div>
           </div>
@@ -80,8 +78,8 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
        {relatedProducts.length > 0 && (
         <section className="py-12 md:py-16 lg:py-20 border-t">
           <div className="container mx-auto px-4">
-            <h2 className="text-2xl lg:text-3xl font-bold mb-8 text-center font-headline">Related Products</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <h2 className="text-2xl lg:text-3xl font-bold mb-8 text-center font-headline">Otros Servicios</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
               {relatedProducts.map(relatedProduct => (
                 <ProductCard key={relatedProduct.id} product={relatedProduct} />
               ))}
