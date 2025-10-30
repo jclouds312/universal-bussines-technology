@@ -26,6 +26,17 @@ const categoryIcons: { [key: string]: React.ElementType } = {
   'Web': Code,
 };
 
+const categoryColors: { [key: string]: string } = {
+  Software: 'text-blue-500',
+  'Desarrollo Web': 'text-green-500',
+  Marketing: 'text-orange-500',
+  'Diseño Gráfico': 'text-purple-500',
+  'E-commerce': 'text-red-500',
+  IA: 'text-sky-500',
+  Servicios: 'text-amber-500',
+  Web: 'text-indigo-500',
+};
+
 
 export default function Home() {
   const [showAllServices, setShowAllServices] = useState(false);
@@ -134,10 +145,11 @@ export default function Home() {
           <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-12">
             {categories.map((category) => {
                const Icon = categoryIcons[category] || Briefcase;
+               const colorClass = categoryColors[category] || 'text-primary';
               return (
               <Link key={category} href={`/category/${encodeURIComponent(category.toLowerCase().replace(/ /g, '-'))}`} passHref>
                 <Card className="flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism neon-border-card h-full">
-                    <Icon className="h-12 w-12 text-primary mb-4" />
+                    <Icon className={`h-12 w-12 ${colorClass} mb-4`} />
                     <CardTitle className="text-lg font-semibold">{category}</CardTitle>
                 </Card>
               </Link>
