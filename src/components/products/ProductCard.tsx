@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Star, Mail } from "lucide-react";
+import { Star, Mail, ShoppingCart } from "lucide-react";
 import { type Product } from "@/lib/types";
 import {
   Card,
@@ -48,10 +48,10 @@ export default function ProductCard({ product }: ProductCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button asChild size="sm" className="w-full">
-           <a href={`mailto:universalserviciostec@gmail.com?subject=Consulta%20sobre%20el%20servicio:%20${encodeURIComponent(product.name)}`}>
-                <Mail className="mr-2 h-4 w-4" />
-                Solicitar Cotización
-            </a>
+           <Link href="/cart">
+                <ShoppingCart className="mr-2 h-4 w-4" />
+                Pedir Servicio
+            </Link>
         </Button>
       </CardFooter>
     </Card>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Star, Heart, ShoppingCart, CheckCircle, Shield, Mail } from "lucide-react";
+import Link from 'next/link';
 
 import { products } from "@/lib/products";
 import { Button } from "@/components/ui/button";
@@ -54,12 +55,12 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
               <p className="text-sm text-muted-foreground">Contacta para una cotización</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
-              <Button asChild size="lg" className="flex-1 bg-accent hover:bg-accent/90">
-                <a href={`mailto:universalserviciostec@gmail.com?subject=Solicitud%20de%20Cotización:%20${encodeURIComponent(product.name)}`}>
-                  <Mail className="mr-2 h-5 w-5" />
-                  Solicitar Cotización
-                </a>
-              </Button>
+               <Button asChild size="lg" className="flex-1">
+                  <Link href="/cart">
+                    <ShoppingCart className="mr-2 h-5 w-5" />
+                    Pedir Aplicación
+                  </Link>
+                </Button>
             </div>
             <div className="flex flex-col gap-2 text-sm">
                 <div className="flex items-center gap-2">
