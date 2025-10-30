@@ -187,7 +187,7 @@
       "type": "object",
       "description": "Represents a product recommendation for a user.",
       "properties": {
-        "id": {
+.        "id": {
           "type": "string",
           "description": "Unique identifier for the Recommendation entity."
         },
@@ -215,6 +215,53 @@
         "productId",
         "reason",
         "dateCreated"
+      ]
+    },
+    "PortfolioItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PortfolioItem",
+      "type": "object",
+      "description": "Represents an item in the portfolio.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PortfolioItem entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the portfolio item."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the portfolio item."
+        },
+        "url": {
+          "type": "string",
+          "description": "URL of the portfolio item.",
+          "format": "uri"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the portfolio item's image.",
+          "format": "uri"
+        },
+        "imageHint": {
+          "type": "string",
+          "description": "Hint for the portfolio item's image."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the portfolio item."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "url",
+        "imageUrl",
+        "imageHint",
+        "category"
       ]
     }
   },
@@ -357,8 +404,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "/portfolio/{portfolioItemId}",
+        "definition": {
+          "entityName": "PortfolioItem",
+          "schema": {
+            "$ref": "#/backend/entities/PortfolioItem"
+          },
+          "description": "Stores portfolio items.",
+          "params": [
+            {
+              "name": "portfolioItemId",
+              "description": "The unique identifier for the portfolio item."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support the Digital Emporium's core features, focusing on secure access, scalability, and maintainability. It incorporates key strategies like Authorization Independence, Structural Segregation, and Access Modeling. Products are stored in a root-level collection (`/products`) to allow public listing. Administrative access to product creation and modification is granted via the `/roles_admin/{userId}` collection. User-specific data such as orders, wishlist items, and recommendations are stored in subcollections under the `/users/{userId}` path to ensure private data remains secure. The `products` collection stores demo link information. The overall structure balances security with the need to make products easily accessible while protecting user data."
+    "reasoning": "The Firestore structure is designed to support the Digital Emporium's core features, focusing on secure access, scalability, and maintainability. It incorporates key strategies like Authorization Independence, Structural Segregation, and Access Modeling. Products are stored in a root-level collection (`/products`) to allow public listing. Administrative access to product creation and modification is granted via the `/roles_admin/{userId}` collection. User-specific data such as orders, wishlist items, and recommendations are stored in subcollections under the `/users/{userId}` path to ensure private data remains secure. The `products` collection stores demo link information. The `portfolio` collection is added to store portfolio items, which will be managed from an admin panel. The overall structure balances security with the need to make products and portfolio items easily accessible while protecting user data."
   }
 }

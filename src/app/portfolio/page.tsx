@@ -1,11 +1,21 @@
+'use client';
 import Link from 'next/link';
 import Image from 'next/image';
-import { portfolio } from '@/lib/portfolio';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { type PortfolioItem } from '@/lib/types';
 
 export default function PortfolioPage() {
+  const firestore = useFirestore();
+  const portfolioQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'portfolio') : null),
+    [firestore]
+  );
+  const { data: portfolio, isLoading } = useCollection<PortfolioItem>(portfolioQuery);
+
   return (
     <div className="bg-background">
       <section className="w-full py-12 md:py-24 lg:py-32">
@@ -20,8 +30,9 @@ export default function PortfolioPage() {
               </p>
             </div>
           </div>
+          {isLoading && <p className="text-center mt-8">Loading portfolio...</p>}
           <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-            {portfolio.map((item) => (
+            {portfolio?.map((item) => (
               <Card key={item.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col">
                 <Link href={item.url} target="_blank" rel="noopener noreferrer" className="flex flex-col flex-grow">
                   <CardHeader className="p-0">

@@ -1,76 +1,51 @@
+'use client';
+import {
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  doc,
+  type Firestore,
+} from 'firebase/firestore';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 import { type PortfolioItem } from '@/lib/types';
 
-export const portfolio: PortfolioItem[] = [
-  {
-    id: '1',
-    title: 'Tienda de Software Online',
-    description: 'Plataforma e-commerce para la venta de licencias de software y productos digitales.',
-    url: 'https://tienda-de-software.minegos.co/',
-    imageUrl: 'https://picsum.photos/seed/portfolio1/400/225',
-    imageHint: 'e-commerce software',
-    category: 'Tienda Online',
-  },
-  {
-    id: '2',
-    title: 'App Clases Universal',
-    description: 'Aplicación web para la gestión y reserva de clases particulares y cursos.',
-    url: 'https://app-clases-universal.glide.page/',
-    imageUrl: 'https://picsum.photos/seed/portfolio2/400/225',
-    imageHint: 'education app',
-    category: 'Web Comercial',
-  },
-  {
-    id: '3',
-    title: 'ProntiApp Delivery',
-    description: 'Solución web para la gestión de pedidos y entregas a domicilio para restaurantes.',
-    url: 'https://pronti-app-delivery-h34w.vercel.app/',
-    imageUrl: 'https://picsum.photos/seed/portfolio3/400/225',
-    imageHint: 'delivery app',
-    category: 'Web Comercial',
-  },
-  {
-    id: '4',
-    title: 'Gestor de Incidentes',
-    description: 'Sistema para el reporte y seguimiento de incidencias internas en una organización.',
-    url: 'https://incidents.glide.page',
-    imageUrl: 'https://picsum.photos/seed/portfolio4/400/225',
-    imageHint: 'incident management',
-    category: 'Dashboard',
-  },
-  {
-    id: '5',
-    title: 'Dashboard de Pagos',
-    description: 'Panel de control para la visualización y administración de transacciones y pagos.',
-    url: 'https://app-pagos-dashboard.vercel.app/login',
-    imageUrl: 'https://picsum.photos/seed/portfolio5/400/225',
-    imageHint: 'payment dashboard',
-    category: 'Dashboard',
-  },
-  {
-    id: '6',
-    title: 'Barber Connect',
-    description: 'Landing page y sistema de enlaces para una barbería moderna.',
-    url: 'https://barbero-f1mo.vercel.app/links',
-    imageUrl: 'https://picsum.photos/seed/portfolio6/400/225',
-    imageHint: 'barber website',
-    category: 'Web Comercial',
-  },
-  {
-    id: '7',
-    title: 'Clean Plumbing',
-    description: 'Sitio web corporativo para una empresa de servicios de plomería.',
-    url: 'https://clean-plumbing-wfum.vercel.app/',
-    imageUrl: 'https://picsum.photos/seed/portfolio7/400/225',
-    imageHint: 'plumbing service',
-    category: 'Web Comercial',
-  },
-  {
-    id: '8',
-    title: 'Beecar Dashboard',
-    description: 'Dashboard de gestión de flota y logística para una empresa de transporte.',
-    url: 'https://bd-fitebase-beecar-dmfm.vercel.app/dashboard',
-    imageUrl: 'https://picsum.photos/seed/portfolio8/400/225',
-    imageHint: 'fleet management',
-    category: 'Dashboard',
-  },
-];
+const PORTFOLIO_COLLECTION = 'portfolio';
+
+export async function getPortfolioItems(
+  db: Firestore
+): Promise<PortfolioItem[]> {
+  const portfolioCollection = collection(db, PORTFOLIO_COLLECTION);
+  const snapshot = await getDocs(portfolioCollection);
+  return snapshot.docs.map(
+    (doc) => ({ id: doc.id, ...doc.data() } as PortfolioItem)
+  );
+}
+
+export function addPortfolioItem(db: Firestore, item: Omit<PortfolioItem, 'id'>) {
+  const portfolioCollection = collection(db, PORTFOLIO_COLLECTION);
+  addDoc(portfolioCollection, item).catch((error) => {
+    errorEmitter.emit(
+      'permission-error',
+      new FirestorePermissionError({
+        path: portfolioCollection.path,
+        operation: 'create',
+        requestResourceData: item,
+      })
+    );
+  });
+}
+
+export function deletePortfolioItem(db: Firestore, id: string) {
+  const docRef = doc(db, PORTFOLIO_COLLECTION, id);
+  deleteDoc(docRef).catch((error) => {
+    errorEmitter.emit(
+      'permission-error',
+      new FirestorePermissionError({
+        path: docRef.path,
+        operation: 'delete',
+      })
+    );
+  });
+}

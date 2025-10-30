@@ -1,3 +1,4 @@
+'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -7,9 +8,20 @@ import Recommendations from '@/components/ai/Recommendations';
 import { ArrowRight, Mail, Star, Users, Briefcase } from 'lucide-react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { portfolio } from '@/lib/portfolio';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { type PortfolioItem } from '@/lib/types';
+
 
 export default function Home() {
+
+  const firestore = useFirestore();
+  const portfolioQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'portfolio') : null),
+    [firestore]
+  );
+  const { data: portfolio, isLoading } = useCollection<PortfolioItem>(portfolioQuery);
+
   return (
     <div className="flex flex-col min-h-[100dvh]">
       <section className="w-full pt-12 md:pt-24 lg:pt-32 border-b">
@@ -120,8 +132,9 @@ export default function Home() {
                     </p>
                 </div>
             </div>
+            {isLoading && <p className="text-center mt-8">Loading portfolio...</p>}
             <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-                {portfolio.slice(0, 6).map((item) => (
+                {portfolio?.slice(0, 6).map((item) => (
                     <Card key={item.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
                         <Link href={item.url} target="_blank" rel="noopener noreferrer">
                             <CardHeader className="p-0">

@@ -11,6 +11,7 @@ import {
   Users,
   MessageSquareHeart,
   LayoutDashboard,
+  ShieldCheck,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ export default function Header() {
     { href: "/#testimonials", label: "Testimonios" },
     { href: "/portfolio", label: "Proyectos" },
     { href: "/dashboard", label: "Dashboard" },
+    { href: "/admin", label: "Admin" },
   ];
 
   return (
@@ -97,6 +99,12 @@ export default function Header() {
           <Link href="/dashboard">
             <LayoutDashboard className="h-5 w-5" />
             <span className="sr-only">Dashboard</span>
+          </Link>
+        </Button>
+        <Button asChild variant="ghost" size="icon">
+          <Link href="/admin">
+            <ShieldCheck className="h-5 w-5" />
+            <span className="sr-only">Admin</span>
           </Link>
         </Button>
         <Button asChild variant="ghost" size="icon">
