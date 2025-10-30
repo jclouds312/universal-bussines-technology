@@ -13,6 +13,7 @@ import { collection } from 'firebase/firestore';
 import { type PortfolioItem } from '@/lib/types';
 import { useState } from 'react';
 import {type Product} from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 
 const categoryIcons: { [key: string]: React.ElementType } = {
@@ -37,6 +38,16 @@ const categoryColors: { [key: string]: string } = {
   Web: 'text-indigo-500',
 };
 
+const categoryGradients: { [key: string]: string } = {
+    'Diseño Gráfico': 'from-purple-500/20 to-pink-500/20',
+    'Desarrollo Web': 'from-green-500/20 to-cyan-500/20',
+    'Web': 'from-indigo-500/20 to-purple-500/20',
+    'E-commerce': 'from-red-500/20 to-orange-500/20',
+    'IA': 'from-sky-500/20 to-indigo-500/20',
+    'Software': 'from-blue-500/20 to-cyan-500/20',
+    'Servicios': 'from-amber-500/20 to-yellow-500/20',
+    'Marketing': 'from-orange-500/20 to-rose-500/20',
+  };
 
 export default function Home() {
   const [showAllServices, setShowAllServices] = useState(false);
@@ -146,9 +157,14 @@ export default function Home() {
             {categories.map((category) => {
                const Icon = categoryIcons[category] || Briefcase;
                const colorClass = categoryColors[category] || 'text-primary';
+               const gradientClass = categoryGradients[category] || 'from-gray-500/20 to-gray-700/20';
               return (
               <Link key={category} href={`/category/${encodeURIComponent(category.toLowerCase().replace(/ /g, '-'))}`} passHref>
-                <Card className="flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism neon-border-card h-full">
+                <Card className={cn(
+                    "flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1 neon-border-card h-full",
+                    'bg-gradient-to-br',
+                    gradientClass
+                )}>
                     <Icon className={`h-12 w-12 ${colorClass} mb-4`} />
                     <CardTitle className="text-lg font-semibold">{category}</CardTitle>
                 </Card>
@@ -300,3 +316,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
