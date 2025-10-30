@@ -101,4 +101,27 @@
     border-radius: inherit;
     background: linear-gradient(to right, hsl(var(--gold)), hsl(var(--neon-blue)));
   }
+
+  .animated-gradient {
+    animation: gradient-animation 15s ease infinite;
+    background: linear-gradient(-45deg, #23a6d5, #23d5ab, #3b23d5, #d5237f);
+    background-size: 400% 400%;
+  }
+  
+  .dark .animated-gradient {
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569, #082f49);
+    background-size: 400% 400%;
+  }
+
+  @keyframes gradient-animation {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
 }
