@@ -37,10 +37,10 @@ export default function Footer() {
             </a>
            </div>
            <div className="flex items-center gap-4">
-              <a href="#" target="_blank" className="hover:text-foreground"><Facebook className="h-5 w-5" /></a>
-              <a href="#" target="_blank" className="hover:text-foreground"><Instagram className="h-5 w-5" /></a>
-              <a href="#" target="_blank" className="hover:text-foreground"><Linkedin className="h-5 w-5" /></a>
-               <a href="#" target="_blank" className="hover:text-foreground"><XIcon className="h-5 w-5" /></a>
+              <a href="#" target="_blank" className="text-[#1877F2] hover:text-opacity-80"><Facebook className="h-6 w-6" /></a>
+              <a href="#" target="_blank" className="text-[#E4405F] hover:text-opacity-80"><Instagram className="h-6 w-6" /></a>
+              <a href="#" target="_blank" className="text-[#0A66C2] hover:text-opacity-80"><Linkedin className="h-6 w-6" /></a>
+               <a href="#" target="_blank" className="text-foreground hover:text-opacity-80"><XIcon className="h-6 w-6" /></a>
            </div>
         </div>
       </div>
