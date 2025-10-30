@@ -41,7 +41,7 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+        <h2 className="text-3xl font-bold tracking-tight font-headline">Dashboard</h2>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
@@ -99,6 +99,9 @@ export default function DashboardPage() {
         <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle>Ventas Recientes</CardTitle>
+            <CardDescription>
+              Tus ventas más recientes aparecerán aquí.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -136,7 +139,7 @@ export default function DashboardPage() {
               <div key={index} className="flex flex-col space-y-2">
                 <div className="flex justify-between">
                   <span className="text-sm font-medium">{project.title}</span>
-                  <Badge variant={project.status === 'Completado' ? 'default' : 'secondary'} className={project.status === 'Completado' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}>
+                  <Badge variant={project.status === 'Completado' ? 'default' : 'secondary'} className={`${project.status === 'Completado' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'} dark:bg-opacity-20`}>
                     {project.status}
                   </Badge>
                 </div>

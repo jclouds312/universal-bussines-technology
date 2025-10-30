@@ -51,8 +51,8 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
             <p className="text-muted-foreground text-lg">{product.description}</p>
             <Separator />
             <div>
-              <p className="text-4xl font-bold text-primary">Precio Personalizado</p>
-              <p className="text-sm text-muted-foreground">Contacta para una cotización</p>
+              <p className="text-4xl font-bold text-primary">${product.price.toLocaleString()}</p>
+              <p className="text-sm text-muted-foreground">Precio base. Contáctanos para una cotización detallada.</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
                <Button asChild size="lg" className="flex-1">

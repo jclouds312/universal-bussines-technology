@@ -15,21 +15,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 
 const PayPalIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-    <path
-      fill="#003087"
-      d="M23.39 6.27a2.62 2.62 0 0 0-2.34-1.25H6.84a.34.34 0 0 0-.33.39l1.12 7.1a.57.57 0 0 0 .56.48h8.26c2.8 0 4.2-1.93 4.4-4.22.18-2.4-1.5-3.5-3.3-3.5h-1.3a.46.46 0 0 1-.45-.38l-.22-1.42a.46.46 0 0 1 .45-.55h2.15c.93 0 1.25.43 1.13 1.42z"
-    ></path>
-    <path
-      fill="#009cde"
-      d="m21.17 8.35-1-6.14a.46.46 0 0 0-.45-.38h-2.15a.46.46 0 0 0-.45.55l.22 1.42a.46.46 0 0 1-.45.38h1.3c2.06 0 3.12 1.34 2.94 3.73-.13 1.6-1.33 2.42-2.7 2.42H10.1a.34.34 0 0 0-.33.39L8.65 20a.46.46 0 0 0 .45.53h2.94l.8-4.9a.57.57 0 0 1 .56-.48h.63c2.78 0 4.19-1.93 4.4-4.22.18-2.39-1.5-3.5-3.26-3.5z"
-    ></path>
-    <path
-      fill="#002f86"
-      d="M8.65 20a.46.46 0 0 0 .45.53h2.94c.3 0 .42-.25.38-.52l-2-12.23a.46.46 0 0 0-.45-.38h-2.9a.34.34 0 0 0-.33.39z"
-    ></path>
-  </svg>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M3.32962 18.6538L6.4608 3.62725C6.54942 3.20803 6.9208 2.91504 7.3516 2.91504H16.1437C19.4674 2.91504 22.0461 5.34842 21.6025 8.62569C21.148 12.022 18.2581 14.585 14.896 14.585H9.68267L8.89323 18.6538H8.8924C8.80461 19.0738 8.43239 19.366 8.00078 19.366H4.21876C3.78715 19.366 3.41493 19.0738 3.32712 18.6538H3.32962Z" fill="#253B80"></path><path d="M9.68278 14.585L8.89334 18.6538H8.89251C8.80472 19.0738 8.4325 19.366 8.00089 19.366H4.21887C3.78726 19.366 3.41504 19.0738 3.32723 18.6538L5.35334 8.27188C5.44115 7.85187 5.81337 7.55966 6.24498 7.55966H10.027C13.2389 7.55966 15.656 9.87328 15.2639 13.0452C14.9398 15.6033 12.5936 17.2917 10.027 17.2917H8.5601L9.68278 14.585Z" fill="#179BD7"></path><path d="M21.6025 8.62569L19.5764 19.0077C19.4886 19.4277 19.1164 19.72 18.6848 19.72H14.9028C14.4712 19.72 14.099 19.4277 14.0112 19.0077L13.2217 14.9394H13.2226C13.1348 14.5194 13.507 14.2272 13.9386 14.2272H14.896C18.2581 14.585 21.148 12.022 21.6025 8.62569Z" fill="#222D65"></path></svg>
 );
+
 
 export default function CheckoutPage() {
   return (
@@ -45,7 +33,7 @@ export default function CheckoutPage() {
               pondremos en contacto contigo a la brevedad con una cotización.
             </p>
           </div>
-          <Card>
+          <Card className="glassmorphism neon-border-card">
             <CardHeader>
               <CardTitle>Detalles del Pedido</CardTitle>
               <CardDescription>
@@ -82,14 +70,14 @@ export default function CheckoutPage() {
         <div className="space-y-6">
           <div className="text-center md:text-left">
             <h2 className="font-headline text-2xl font-bold tracking-tight">
-              Proceso de Pago y Reserva
+              Proceso de Pago
             </h2>
             <p className="mt-2 text-muted-foreground">
               Una vez acordada la cotización, podrás realizar el pago para
               iniciar el proyecto.
             </p>
           </div>
-          <Card className="flex flex-col">
+          <Card className="flex flex-col glassmorphism neon-border-card">
             <CardHeader>
               <CardTitle>Opciones de Pago</CardTitle>
             </CardHeader>
@@ -103,17 +91,17 @@ export default function CheckoutPage() {
               </div>
               <Separator />
               <div className="space-y-2">
-                <p className="font-semibold">PayPal</p>
+                <p className="font-semibold">Pago con PayPal</p>
                 <p className="text-sm text-muted-foreground">
                   Aceptamos pagos a través de PayPal. Puedes usar tu saldo o
-                  tarjeta de crédito/débito.
+                  tarjeta de crédito/débito. Te enviaremos un enlace de pago a: <span className="font-bold">universalserviciostec@gmail.com</span>
                 </p>
               </div>
             </CardContent>
             <CardFooter>
               <Button
                 variant="outline"
-                className="w-full border-blue-600 bg-blue-50 text-blue-900 hover:bg-blue-100 dark:border-blue-400 dark:bg-blue-950 dark:text-blue-200 dark:hover:bg-blue-900"
+                className="w-full border-[#0070BA] bg-[#FFC439] text-[#0070BA] hover:bg-[#FFD98A] dark:bg-[#FFC439] dark:text-[#003087] dark:hover:bg-[#fdd168]"
               >
                 <PayPalIcon className="mr-2 h-6 w-6" />
                 Pagar con PayPal (Conceptual)
