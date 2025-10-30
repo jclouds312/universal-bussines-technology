@@ -41,7 +41,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-5 h-5 ${i < Math.round(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'fill-muted stroke-muted-foreground'}`}
+                      className={`w-5 h-5 ${i < Math.round(product.rating) ? 'fill-primary text-primary' : 'fill-muted stroke-muted-foreground'}`}
                     />
                   ))}
                 </div>
@@ -56,9 +56,9 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
                <Button asChild size="lg" className="flex-1">
-                  <Link href="/cart">
+                  <Link href="/checkout">
                     <ShoppingCart className="mr-2 h-5 w-5" />
-                    Pedir Aplicación
+                    Solicitar Cotización
                   </Link>
                 </Button>
             </div>

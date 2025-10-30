@@ -63,7 +63,7 @@ export default function CheckoutPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="service">Servicio de Interés</Label>
-                <Input id="service" placeholder="Ej: Plataforma E-commerce" />
+                <Input id="service" placeholder="Ej: Plataforma E-commerce, Diseño Gráfico, Marketing Digital" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="details">Descripción del Proyecto</Label>
