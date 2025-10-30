@@ -5,13 +5,26 @@ import { Button } from '@/components/ui/button';
 import { products } from '@/lib/products';
 import ProductCard from '@/components/products/ProductCard';
 import Recommendations from '@/components/ai/Recommendations';
-import { ArrowRight, Mail, Star, Users, Briefcase } from 'lucide-react';
+import { ArrowRight, Mail, Star, Users, Briefcase, Code, Palette, Megaphone, Server } from 'lucide-react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { type PortfolioItem } from '@/lib/types';
 import { useState } from 'react';
+import {type Product} from '@/lib/types';
+
+
+const categoryIcons: { [key: string]: React.ElementType } = {
+  Software: Code,
+  'Desarrollo Web': Server,
+  Marketing: Megaphone,
+  'Diseño Gráfico': Palette,
+  'E-commerce': Code,
+  'IA': Code,
+  'Servicios': Code,
+  'Web': Code,
+};
 
 
 export default function Home() {
@@ -24,6 +37,8 @@ export default function Home() {
   const { data: portfolio, isLoading } = useCollection<PortfolioItem>(portfolioQuery);
 
   const visibleProducts = showAllServices ? products : products.slice(0, 6);
+
+  const categories = Array.from(new Set(products.map(p => p.category)));
 
   return (
     <div className="flex flex-col min-h-[100dvh]">
@@ -105,7 +120,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="featured-products" className="w-full py-12 md:py-24 lg:py-32">
+      <section id="categories" className="w-full py-12 md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <div className="space-y-2">
+              <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Categorías</div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Explora por Categoría</h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Encuentra la solución perfecta para tu negocio navegando a través de nuestras categorías de servicios especializados.
+              </p>
+            </div>
+          </div>
+          <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-12">
+            {categories.map((category) => {
+               const Icon = categoryIcons[category] || Briefcase;
+              return (
+              <Link key={category} href={`/category/${encodeURIComponent(category.toLowerCase().replace(/ /g, '-'))}`} passHref>
+                <Card className="flex flex-col items-center justify-center p-6 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1 glassmorphism neon-border-card h-full">
+                    <Icon className="h-12 w-12 text-primary mb-4" />
+                    <CardTitle className="text-lg font-semibold">{category}</CardTitle>
+                </Card>
+              </Link>
+            )})}
+          </div>
+        </div>
+      </section>
+
+      <section id="featured-products" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
@@ -131,7 +172,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
+      <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
                 <div className="space-y-2">
@@ -175,7 +216,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32">
+      <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">

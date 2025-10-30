@@ -10,7 +10,8 @@ import {
   LayoutDashboard,
   ShieldCheck,
   LogIn,
-  UserCheck
+  UserCheck,
+  AppWindow
 } from "lucide-react";
 import { useAuth, useUser } from '@/firebase';
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,7 @@ export default function Header() {
   const navLinks = [
     { href: "/", label: "Inicio" },
     { href: "/#about-us", label: "Nosotros" },
+    { href: "/#categories", label: "Categorías" },
     { href: "/#featured-products", label: "Servicios" },
     { href: "/#portfolio", label: "Portafolio" },
     { href: "/#testimonials", label: "Testimonios" },

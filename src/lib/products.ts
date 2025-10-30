@@ -17,7 +17,7 @@ export const products: Product[] = [
     name: 'Software de Diseño Gráfico',
     description: 'Soluciones profesionales para creativos, desde edición de imágenes hasta ilustración vectorial.',
     price: 0,
-    category: 'Software',
+    category: 'Diseño Gráfico',
     image: findImage('servicio-1').url,
     imageHint: findImage('servicio-1').hint,
     rating: 4.9,
