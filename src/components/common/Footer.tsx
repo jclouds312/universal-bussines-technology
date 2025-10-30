@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Package2, Mail, Phone, Facebook, Instagram, Linkedin } from "lucide-react";
-import { default as XIcon } from "./x-icon.svg";
+import XIcon from "./x-icon.svg";
 
 export default function Footer() {
   return (
