@@ -6,7 +6,7 @@
   :root {
     --background: 204 100% 96%;
     --foreground: 224 71% 4%;
-    --card: 204 100% 99%;
+    --card: 204 100% 98%;
     --card-foreground: 224 71% 4%;
     --popover: 204 100% 99%;
     --popover-foreground: 224 71% 4%;
@@ -36,7 +36,7 @@
   .dark {
     --background: 222 84% 5%;
     --foreground: 210 40% 98%;
-    --card: 222 84% 7%;
+    --card: 222 84% 9%;
     --card-foreground: 210 40% 98%;
     --popover: 222 84% 5%;
     --popover-foreground: 210 40% 98%;

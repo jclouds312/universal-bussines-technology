@@ -34,7 +34,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </CardHeader>
       <CardContent className="p-4 flex-grow">
         <Badge variant="outline" className="mb-2">{product.category}</Badge>
-        <CardTitle className="text-lg font-semibold leading-tight mb-1">
+        <CardTitle className="text-xl font-bold leading-tight mb-2">
           <Link href={`/products/${product.id}`}>{product.name}</Link>
         </CardTitle>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -44,7 +44,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
           <span>({product.reviews} reseñas)</span>
         </div>
-        <p className="text-sm text-muted-foreground mt-2">{product.description}</p>
+        <p className="text-base text-muted-foreground mt-2">{product.description}</p>
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button asChild size="sm" className="w-full">

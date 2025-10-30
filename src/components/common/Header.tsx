@@ -33,20 +33,20 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
+    <header className="sticky top-0 flex h-20 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
       <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
         <Link
           href="/"
           className="flex items-center gap-2 text-lg font-semibold md:text-base"
         >
           <Package2 className="h-6 w-6 text-primary" />
-          <span className="font-bold">Universal Biz Tech</span>
+          <span className="font-bold text-xl">Universal Biz Tech</span>
         </Link>
         {navLinks.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="text-foreground/80 transition-colors hover:text-foreground font-medium text-base"
           >
             {link.label}
           </Link>
@@ -91,25 +91,25 @@ export default function Header() {
             />
           </div>
         </form>
-         <Button asChild variant="ghost" size="icon">
+         <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
             <a href="mailto:universalserviciostec@gmail.com">
                 <Mail className="h-5 w-5" />
                 <span className="sr-only">Contacto</span>
             </a>
         </Button>
-        <Button asChild variant="ghost" size="icon">
+        <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
           <Link href="/dashboard">
             <LayoutDashboard className="h-5 w-5" />
             <span className="sr-only">Dashboard</span>
           </Link>
         </Button>
-        <Button asChild variant="ghost" size="icon">
+        <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
           <Link href="/admin">
             <ShieldCheck className="h-5 w-5" />
             <span className="sr-only">Admin</span>
           </Link>
         </Button>
-        <Button asChild variant="ghost" size="icon">
+        <Button asChild variant="outline" size="icon" className="text-primary border-primary/50 hover:bg-primary/10">
           <Link href="/login">
             <User className="h-5 w-5" />
             <span className="sr-only">User Profile</span>
